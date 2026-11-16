@@ -7,12 +7,13 @@ import glob
 import hashlib
 import io
 import json
+import math
 import os
 import shutil
 import sys
 from html import escape as esc
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 SRC = sys.argv[1]
 SITE_URL = "https://cocdata.app"
@@ -455,10 +456,32 @@ def _gradient(w, h, top, bottom):
     return g.resize((w, h))
 
 
-def _paste(canvas, rel, height, center_x, bottom_y):
-    im = Image.open(os.path.join(SRC, rel)).convert("RGBA")
-    im = im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
-    canvas.alpha_composite(im, (round(center_x - im.width / 2), bottom_y - im.height))
+def _site_icon(S, rounded):
+    """網站圖示「破殼而出」：蛋殼白漸層底，粉紅蛋殼裡冒出三根黃色長條。
+    座標以 64×64 為單位設計，再放大到 S×S。rounded=True 時四角切成透明圓角（瀏覽器分頁用）；
+    手機主畫面用直角，讓 iOS / Android 自己切圓角，否則角落會變黑。"""
+    u = S / 64
+    icon = _gradient(S, S, (0xFF, 0xFD, 0xF7), (0xFB, 0xE6, 0xBE)).convert("RGBA")
+    d = ImageDraw.Draw(icon)
+
+    # 圖案縮成 0.8 倍置中（比原本設計稿往下 1 單位，視覺上比較平衡）
+    def pt(x, y):
+        return ((6.4 + x * 0.8) * u, (7.4 + y * 0.8) * u)
+
+    for x, top in ((19.5, 22), (29, 13), (38.5, 4)):
+        (x0, y0), (x1, y1) = pt(x, top), pt(x + 7, 33)
+        d.rounded_rectangle((x0, y0, x1, y1), radius=1.2 * 0.8 * u, fill=(0xE9, 0xA0, 0x00))
+
+    # 蛋殼：上緣是 8 段鋸齒，下緣是半徑 26 的半圓
+    shell = [pt(6 + 6.5 * k, 36 + (6 if k % 2 else 0)) for k in range(9)]
+    shell += [pt(32 + 26 * math.cos(math.pi * i / 90), 36 + 26 * math.sin(math.pi * i / 90)) for i in range(1, 90)]
+    d.polygon(shell, fill=(0xE5, 0x60, 0x7F))
+
+    if rounded:
+        mask = Image.new("L", (S, S), 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, S - 1, S - 1), radius=14 * u, fill=255)
+        icon.putalpha(mask)
+    return icon
 
 
 def make_card_art():
@@ -471,19 +494,17 @@ def make_card_art():
 
 def make_share_images():
     """產生 LINE / 社群分享縮圖 (og.png) 與手機主畫面圖示 (apple-touch-icon.png)。"""
-    th = "images/home/town-hall/normal/level-18.png"
     # 分享縮圖用首頁「家鄉村莊」卡片的插圖，縮到 630 高、左右置中裁成 1200 寬
     og = Image.open(os.path.join(HERE, "art", "home.jpg")).convert("RGB")
     og = og.resize((round(og.width * 630 / og.height), 630), Image.LANCZOS)
     x = (og.width - 1200) // 2
     og.crop((x, 0, x + 1200, 630)).save(os.path.join(OUT, "og.png"), optimize=True)
 
-    # 先畫一張大的再縮小，每個尺寸都清楚（比例跟原本 180px 的版本一樣）
+    # 先畫一張大的再縮小，每個尺寸都清楚
     S = 576
-    icon = _gradient(S, S, (255, 214, 102), (214, 140, 20)).convert("RGBA")
-    _paste(icon, th, S * 150 // 180, S // 2, S * 168 // 180)
-    icon = icon.convert("RGB")
-    icon.resize((180, 180), Image.LANCZOS).save(os.path.join(OUT, "apple-touch-icon.png"), optimize=True)
+    _site_icon(S, rounded=False).convert("RGB").resize((180, 180), Image.LANCZOS).save(
+        os.path.join(OUT, "apple-touch-icon.png"), optimize=True)
+    icon = _site_icon(S, rounded=True)
     # Google 搜尋結果的網站圖示要是 48px 的倍數，所以用 48 和 192；favicon.ico 給直接抓網站根目錄的搜尋引擎
     icon.resize((48, 48), Image.LANCZOS).save(os.path.join(OUT, "favicon-48.png"), optimize=True)
     icon.resize((192, 192), Image.LANCZOS).save(os.path.join(OUT, "favicon-192.png"), optimize=True)
