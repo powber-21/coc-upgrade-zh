@@ -143,6 +143,7 @@
     },
     {
       "level": 9,
+      "batsGenerated": 29,
       "laboratoryRequired": 17,
       "townHallRequired": 19,
       "researchCost": 415000,

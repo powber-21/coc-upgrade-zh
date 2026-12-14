@@ -134,6 +134,7 @@
       "level": 8,
       "speedIncrease": 60,
       "spellDuration": 30,
+      "radius": 5,
       "laboratoryRequired": 17,
       "townHallRequired": 19,
       "researchCost": 415000,

@@ -1,5 +1,6 @@
 {
   "id": "miner-squad",
+  "dataId": 4000202,
   "name": "Miner Squad",
   "base": "home",
   "category": "squad",
@@ -46,5 +47,8 @@
       "laboratoryRequired": 17,
       "townHallRequired": 19
     }
-  ]
+  ],
+  "images": {
+    "icon": "images/home/squads/miner-squad/icon.webp"
+  }
 }

@@ -188,6 +188,12 @@
         "minutes": 0,
         "seconds": 0
       },
+      "stats": {
+        "normal": {
+          "healingPerSecond": 125,
+          "healingPerPulse": 125
+        }
+      },
       "images": {
         "normal": "images/home/troops/druid/normal/level-6.png"
       }

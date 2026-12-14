@@ -273,7 +273,7 @@
       },
       "townHallRequired": 17,
       "images": {
-        "normal": "images/home/army-buildings/spell-factory/normal/level-9.png"
+        "normal": "images/home/army-buildings/spell-factory/level-10.webp"
       },
       "xpGained": 952,
       "unlockedSpell": "Heroic Spell"

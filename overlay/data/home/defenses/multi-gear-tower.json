@@ -140,8 +140,7 @@
         }
       },
       "images": {
-        "normal": "images/home/defenses/multi-gear-tower/normal/level-3.png",
-        "fastAttack": "images/home/defenses/multi-gear-tower/fast-attack/level-3.png"
+        "normal": "images/home/defenses/multi-gear-tower/level-4.webp"
       },
       "xpGained": 1119
     }

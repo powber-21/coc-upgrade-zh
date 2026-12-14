@@ -362,7 +362,8 @@
       },
       "stats": {
         "normal": {
-          "dps": 195
+          "dps": 195,
+          "damagePerShot": 195
         },
         "enraged": {
           "dps": 585,

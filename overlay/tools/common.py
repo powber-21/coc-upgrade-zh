@@ -33,7 +33,10 @@ def val(s):
     if m:
         d, h, mi, se = map(int, m.groups())
         return {"t": d * 86400 + h * 3600 + mi * 60 + se}, flag
-    t = s.replace("%", "").replace("+", "").replace(",", "").strip()
+    # 「145 ×6」（每次傷害 × 次數）取前面的數字
+    s = re.sub(r"^([\d.,]+)\s*[×x]\s*\d+$", r"\1", s)
+    # 去掉單位：「5格」「129.41秒」（升級時間是「天,時,分,秒」格式，上面已經處理）
+    t = re.sub(r"(格|秒)$", "", s.replace("%", "").replace("+", "").replace(",", "").strip()).strip()
     try:
         f = float(t)
         return (int(f) if f == int(f) else f), flag

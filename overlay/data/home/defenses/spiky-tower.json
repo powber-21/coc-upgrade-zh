@@ -1,5 +1,6 @@
 {
   "id": "spiky-tower",
+  "dataId": 1000107,
   "name": "Spiky Tower",
   "base": "home",
   "category": "defense",
@@ -27,7 +28,10 @@
       },
       "xpGained": 1138,
       "townHallRequired": 19,
-      "reflectDamagePercent": 6
+      "reflectDamagePercent": 6,
+      "images": {
+        "normal": "images/home/defenses/spiky-tower/level-1.webp"
+      }
     },
     {
       "level": 2,
@@ -42,7 +46,10 @@
       },
       "xpGained": 1157,
       "townHallRequired": 19,
-      "reflectDamagePercent": 9
+      "reflectDamagePercent": 9,
+      "images": {
+        "normal": "images/home/defenses/spiky-tower/level-2.webp"
+      }
     }
   ]
 }

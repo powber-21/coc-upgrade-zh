@@ -172,6 +172,16 @@
         "minutes": 0,
         "seconds": 0
       },
+      "stats": {
+        "normal": {
+          "dps": 300,
+          "damagePerShot": 450
+        },
+        "aura": {
+          "dps": 162.5,
+          "damagePerShot": 65
+        }
+      },
       "images": {
         "normal": "images/home/troops/electro-titan/normal/level-5.png"
       }

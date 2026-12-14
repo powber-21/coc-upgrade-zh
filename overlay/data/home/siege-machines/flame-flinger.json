@@ -133,6 +133,7 @@
       "damagePerSecond": 210,
       "damagePerHit": 375,
       "flameMaxDps": 145,
+      "lifetime": 129.41,
       "hitpoints": 2200,
       "laboratoryRequired": 17,
       "townHallRequired": 19,

@@ -423,10 +423,7 @@
         }
       },
       "images": {
-        "normal": "images/home/defenses/x-bow/normal/level-13.png",
-        "airAndGround": "images/home/defenses/x-bow/air-and-ground/level-13.png",
-        "groundDepleted": "images/home/defenses/x-bow/ground-depleted/level-13.png",
-        "airAndGroundDepleted": "images/home/defenses/x-bow/air-and-ground-depleted/level-13.png"
+        "normal": "images/home/defenses/x-bow/level-14.webp"
       },
       "xpGained": 1099
     }

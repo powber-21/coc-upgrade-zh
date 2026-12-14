@@ -68,6 +68,7 @@ def main():
     dst = os.path.join(REPO, "overlay", "data")
     shutil.rmtree(dst, ignore_errors=True)
     shutil.copytree(os.path.join(out, "data"), dst)
+    subprocess.run([py, os.path.join(TOOLS, "icons.py")], check=True)
     print(f"已更新 {dst}；每項改了什麼見 {os.path.join(CACHE, 'changes.json')}")
 
 

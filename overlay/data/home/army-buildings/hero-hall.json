@@ -337,8 +337,7 @@
       },
       "townHallRequired": 19,
       "images": {
-        "normal": "images/home/army-buildings/hero-hall/normal/level-12.png",
-        "active": "images/home/army-buildings/hero-hall/active/level-12.png"
+        "normal": "images/home/army-buildings/hero-hall/level-13.webp"
       },
       "xpGained": 1157,
       "heroLevelCaps": {

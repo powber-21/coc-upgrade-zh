@@ -12,6 +12,19 @@
 - 舊等級：升級費用、時間和經驗都用 cocpost 的數值（資料來源漏了幾次降價，玩家在遊戲內抽查都跟 cocpost 相同）。血量、傷害、所需大本營等其他差異，要在遊戲內確認過才改，寫在 `tools/make_overlay.py` 的 `VERIFIED`。
 - 中文名稱用 Supercell 官方繁體公告的譯名（寫在專案根目錄的 `zh.json`）。
 
+## 圖示與中文說明
+
+- `images/`：新單位、新等級的圖示，由 `tools/icons.py` 從 [ClashKing Assets](https://github.com/ClashKingInc/ClashKingAssets) 下載（暴雪之斧用 cocpost 的圖），並寫進 `data/` 各檔的 `images` 欄位。找不到的新等級沿用上一級的圖。`run.py` 會自動執行。
+- `descriptions.json`：每個項目的中文說明（`{項目 id: 說明}`），由 `tools/descriptions.py` 產生，`build.py` 優先使用：
+  1. 遊戲內的官方繁體說明（ClashKing 的 `translations.json`）；
+  2. 沒有的話用 cocpost 單位頁的介紹，簡體轉繁體（需要 `pip install opencc`，用 `s2tw`，名稱換成 `zh.json` 的官方譯名）；
+  3. 都沒有就顯示資料來源的英文說明。
+
+```
+python overlay/tools/descriptions.py            # 用快取
+python overlay/tools/descriptions.py --refresh  # 重新下載 translations.json 和 cocpost 頁面
+```
+
 ## 重新產生
 
 ```

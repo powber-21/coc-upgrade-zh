@@ -145,6 +145,10 @@
         "seconds": 0
       },
       "stats": {
+        "normal": {
+          "dps": 135,
+          "damagePerShot": 297
+        },
         "wall": {
           "dps": 10000,
           "damagePerShot": 4000

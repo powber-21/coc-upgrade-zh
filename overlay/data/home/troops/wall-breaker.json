@@ -373,7 +373,8 @@
       },
       "stats": {
         "normal": {
-          "dps": 134
+          "dps": 134,
+          "damagePerShot": 134
         }
       },
       "images": {
@@ -521,7 +522,8 @@
         "stats": {
           "normal": {
             "dps": 180,
-            "deathDamage": 438
+            "deathDamage": 438,
+            "damagePerShot": 180
           }
         },
         "images": {

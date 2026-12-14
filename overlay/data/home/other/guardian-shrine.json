@@ -1,5 +1,6 @@
 {
   "id": "guardian-shrine",
+  "dataId": 1000105,
   "name": "Guardian Shrine",
   "base": "home",
   "category": "building",
@@ -20,7 +21,10 @@
         "minutes": 0,
         "seconds": 0
       },
-      "townHallRequired": 19
+      "townHallRequired": 19,
+      "images": {
+        "normal": "images/home/other/guardian-shrine/level-1.webp"
+      }
     }
   ]
 }

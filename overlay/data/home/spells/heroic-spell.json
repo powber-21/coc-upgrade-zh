@@ -1,5 +1,6 @@
 {
   "id": "heroic-spell",
+  "dataId": 26000153,
   "name": "Heroic Spell",
   "base": "home",
   "category": "spell",
@@ -67,5 +68,8 @@
       },
       "townHallRequired": 19
     }
-  ]
+  ],
+  "images": {
+    "icon": "images/home/spells/heroic-spell/icon.webp"
+  }
 }

@@ -460,5 +460,8 @@
         "dpsIncrease": 280
       }
     }
-  ]
+  ],
+  "images": {
+    "icon": "images/home/hero-equipment/blizzard-axe/icon.webp"
+  }
 }

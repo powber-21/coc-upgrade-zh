@@ -34,10 +34,16 @@ SOFTWARE.
 ## cocpost.com（部落驛站繼承專案）
 
 - 來源：https://cocpost.com （來源與許可：https://cocpost.com/sources ）
-- 用途：部分數據（`overlay/data/`，由 `overlay/tools/` 從 cocpost 頁面整理）。
+- 用途：部分數據（`overlay/data/`，由 `overlay/tools/` 從 cocpost 頁面整理），以及遊戲內沒有官方繁體文字的項目說明（`overlay/descriptions.json`，簡體翻成繁體）。
 - 授權：CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0/ ）。cocpost 的資料源自部落驛站原作者（Copyright © 2018–2026 部落驛站，原部落衝突指導）及 Clash of Clans Wiki 貢獻者（Wiki 原文為 CC BY-SA 3.0）。
 - 本站的修改：簡體翻成繁體中文、名稱改用 Supercell 官方繁體譯名、欄位轉換成 clash-of-clans-data 的格式，並只採用新等級、新單位，以及升級費用、時間和經驗；其他數值經遊戲內確認後才採用。
 - `overlay/data/` 裡改編後的數據同樣依 CC BY-SA 4.0 釋出。
+
+## ClashKing Assets
+
+- 來源：https://github.com/ClashKingInc/ClashKingAssets （https://assets.clashk.ing ）
+- 用途：新單位與新等級的圖示（`overlay/images/`，由 `overlay/tools/icons.py` 下載），以及遊戲內的官方繁體中文說明與名稱（`overlay/descriptions.json`，由 `overlay/tools/descriptions.py` 整理）。
+- 這些圖片和文字擷取自遊戲檔案，權利屬於 Supercell；ClashKing 請使用者註明出處，因此在此致謝。
 
 ## Supercell
 

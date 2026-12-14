@@ -1,5 +1,6 @@
 {
   "id": "firecracker-tower",
+  "dataId": 1000108,
   "name": "Firecracker Tower",
   "base": "home",
   "category": "defense",
@@ -46,6 +47,9 @@
           "rocketDamage": "365-483.84",
           "sparkDamage": "190-365"
         }
+      },
+      "images": {
+        "normal": "images/home/defenses/firecracker-tower/level-1.webp"
       }
     },
     {
@@ -67,6 +71,9 @@
           "rocketDamage": "385-501.76",
           "sparkDamage": "200-385"
         }
+      },
+      "images": {
+        "normal": "images/home/defenses/firecracker-tower/level-2.webp"
       }
     }
   ]

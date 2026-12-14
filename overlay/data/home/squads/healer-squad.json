@@ -1,5 +1,6 @@
 {
   "id": "healer-squad",
+  "dataId": 4000203,
   "name": "Healer Squad",
   "base": "home",
   "category": "squad",
@@ -50,5 +51,8 @@
       "laboratoryRequired": 17,
       "townHallRequired": 19
     }
-  ]
+  ],
+  "images": {
+    "icon": "images/home/squads/healer-squad/icon.webp"
+  }
 }

@@ -126,8 +126,7 @@
       },
       "townHallRequired": 19,
       "images": {
-        "normal": "images/home/traps/skeleton-trap/normal/level-5.png",
-        "air": "images/home/traps/skeleton-trap/air/level-5.png"
+        "normal": "images/home/traps/skeleton-trap/level-6.webp"
       },
       "xpGained": 881
     }

@@ -1,5 +1,6 @@
 {
   "id": "barch-squad",
+  "dataId": 4000195,
   "name": "Barch Squad",
   "base": "home",
   "category": "squad",
@@ -50,5 +51,8 @@
       "laboratoryRequired": 17,
       "townHallRequired": 19
     }
-  ]
+  ],
+  "images": {
+    "icon": "images/home/squads/barch-squad/icon.webp"
+  }
 }

@@ -27,6 +27,9 @@ ROLE = {
     "升级后可获得的经验": "xp",
     "生命值": "hp",
     "每秒伤害": "dps", "每次伤害": "hit",
+    "每秒治疗量": "heal", "每次治疗量": "pulse",
+    "召唤的蝙蝠数量": "batsGenerated",
+    "死亡后闪电伤害": "death",
     "所需大本等级": "townHallRequired",
     "所需实验室等级": "laboratoryRequired",
     "所需铁匠铺等级": "blacksmithLevelRequired",
@@ -39,6 +42,9 @@ CANDS = {
     "xp": ["xpGained"],
     "hp": ["hitpoints"],
     "dps": ["stats.normal.dps", "damagePerSecond", "dps", "stats.dps"],
+    "heal": ["stats.normal.healingPerSecond", "healingPerSecond"],
+    "pulse": ["stats.normal.healingPerPulse", "healingPerPulse"],
+    "death": ["stats.normal.deathDamage", "deathDamage"],
     "hit": ["stats.normal.damagePerShot", "damagePerHit", "damagePerShot", "stats.normal.damagePerHit"],
 }
 ORE = ["upgradeShinyOre", "upgradeGlowingOre", "upgradeStarryOre"]
@@ -144,11 +150,39 @@ def automatch(levels, head, rows, fixed):
     return m, by_lv
 
 
+PAIR = re.compile(r"^\s*([\d.,]+)\s*/\s*([\d.,]+)\s*$")
+
+
+def split_pairs(head, rows):
+    """「每秒/每次」寫在同一格的欄（例如「300 / 450」）拆成兩欄，各自再跟資料來源比對。"""
+    cols = []
+    for i in range(len(head)):
+        cells = [r[i] for r in rows if r[i].strip() not in cd.NONE]
+        cols.append(bool(cells) and sum(bool(PAIR.match(c)) for c in cells) >= len(cells) * 0.8)
+    if not any(cols):
+        return head, rows
+    h2 = []
+    for h, pair in zip(head, cols):
+        h2 += [f"{h}#1", f"{h}#2"] if pair else [h]
+    r2 = []
+    for r in rows:
+        out = []
+        for c, pair in zip(r, cols):
+            if pair:
+                m = PAIR.match(c)
+                out += [m.group(1), m.group(2)] if m else [c, c]
+            else:
+                out.append(c)
+        r2.append(out)
+    return h2, r2
+
+
 def pick_table(levels, page):
     best = None
     for t in cd.upgrade_tables(page):
         head = [h if isinstance(h, str) else h["t"] for h in t["head"][-1]]
         rows = [[c if isinstance(c, str) else c["t"] for c in r] for r in t["rows"] if len(r) == len(head)]
+        head, rows = split_pairs(head, rows)
         m, by_lv = automatch(levels, head, rows, resolve(levels, head))
         score = 0
         for lv in levels:
@@ -249,13 +283,25 @@ def update_item(slug, d, sub, log):
     maxlv = max(lv["level"] for lv in levels)
     prev = levels[-1]
     const = {p for p in cd.leaves(prev) if all(cd.leaves(lv).get(p) == cd.leaves(prev).get(p) for lv in levels[-3:])}
+    # 沒對到欄位、但每一級都跟某個有對到的欄位相同（例如單體攻擊的「每秒傷害」和「每次傷害」），新等級照抄那一欄
+    mapped = set(m.values())
+    twin = {}
+    for p in cd.leaves(prev):
+        if p in mapped:
+            continue
+        for q in mapped:
+            pairs = [(cd.leaves(lv).get(p), cd.leaves(lv).get(q)) for lv in levels]
+            pairs = [(x, y) for x, y in pairs if x is not None or y is not None]
+            if len(pairs) >= 2 and all(x is not None and y is not None and same(x, y) for x, y in pairs):
+                twin[p] = q
+                break
     new_levels = []
     for lvno in sorted(l for l in by_lv if l > maxlv):
         r = by_lv[lvno]
         nl = copy.deepcopy(prev)
         nl["level"] = lvno
         nl.pop("supercharge", None)
-        pending = []
+        pending, filled = [], set()
         for p, x in list(cd.leaves(prev).items()):
             col = next((i for i, q in m.items() if q == p), None)
             if col is not None:
@@ -270,8 +316,13 @@ def update_item(slug, d, sub, log):
                 tp = next((q for q in ("buildTime", "researchTime", "upgradeTime") if q in nl), None)
                 if tp:
                     nl["xpGained"] = xp_for(cd.secs(nl[tp]))
-            elif p not in const:
+            elif p not in const or p in twin:
                 _del(nl, p)
+            if col is not None and get(nl, p) is not None:
+                filled.add(p)
+        for p, q in twin.items():
+            if q in filled:
+                put(nl, p, copy.deepcopy(get(nl, q)))
         if "xpGained" in prev and "xpGained" not in nl:
             tp = next((q for q in ("buildTime", "researchTime", "upgradeTime") if q in nl), None)
             if tp:

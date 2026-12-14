@@ -30,6 +30,9 @@ ZH_NAMES = ZH["names"]
 # 資料來源自己的大本營已經有 19 級時，代表它跟上了，補丁自動停用。
 OVERLAY = os.path.join(HERE, "overlay", "data")
 OVERLAY_META = json.load(open(os.path.join(HERE, "overlay", "meta.json"), encoding="utf8"))
+# 中文說明（cocpost 單位頁的遊戲內介紹，overlay/tools/descriptions.py 產生）；沒有的項目顯示資料來源的英文說明
+_desc_path = os.path.join(HERE, "overlay", "descriptions.json")
+ZH_DESC = json.load(open(_desc_path, encoding="utf8")) if os.path.exists(_desc_path) else {}
 
 
 # overlay/ 是長期的資料來源（clash-of-clans-data 停在 18 本，之後的更新都從 cocpost 補），永遠套用
@@ -251,8 +254,9 @@ def thumb(rel, size=88, inline=False):
     """縮小成 webp。項目圖存成獨立檔案（img/<內容雜湊>.webp，看到才下載）；inline=True 時直接內嵌（資源小圖示）。"""
     if not rel or NO_THUMB:
         return None
-    p = os.path.join(SRC, rel)
-    if not os.path.exists(p):
+    # overlay/images/ 放補丁新增的圖示，路徑跟資料來源一樣以 images/ 開頭
+    p = next((q for q in (os.path.join(HERE, "overlay", rel), os.path.join(SRC, rel)) if os.path.exists(q)), None)
+    if not p:
         return None
     im = Image.open(p).convert("RGBA")
     im.thumbnail((size, size), Image.LANCZOS)
@@ -354,7 +358,7 @@ def make_item(d, base, gkey, uid):
         "zh": ZH_NAMES.get(f"{base}/{d['name']}") or ZH_NAMES.get(d["name"]),
         "base": base,
         "group": gkey,
-        "desc": d.get("description"),
+        "desc": ZH_DESC.get(uid) or d.get("description"),
         "attrs": attrs(d),
         "tables": [],
         "img": thumb(pick_image(d)),
@@ -364,7 +368,7 @@ def make_item(d, base, gkey, uid):
         item["_levels"] = d["levels"]
     item["tables"] += sub_tables(d)
     for m in d.get("modules") or []:
-        t = table(m["upgrades"], m.get("name"))
+        t = table(m["upgrades"], zh_name(m["name"]) if m.get("name") else None)
         t["sub"] = m.get("controls")
         item["tables"].append(t)
     if d.get("isCurrent") is not None:
@@ -372,6 +376,10 @@ def make_item(d, base, gkey, uid):
     av = available(d)
     if av:
         item["count"] = av
+    # 合併成新建築（例如箭塔合併成多重箭塔）之後剩下的數量；「我的升級進度」補 0 級時最多補到這個數量
+    merged = {str(x["townHallLevel"]): x["countAfterMerges"] for x in d.get("availablePerTownHall") or [] if "countAfterMerges" in x}
+    if merged:
+        item["countMerged"] = merged
     return item
 
 

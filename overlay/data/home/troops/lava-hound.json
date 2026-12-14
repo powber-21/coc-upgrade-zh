@@ -242,6 +242,8 @@
         "minutes": 0,
         "seconds": 0
       },
+      "pupsOnOffense": 24,
+      "pupsOnDefense": 16,
       "stats": {
         "normal": {
           "dps": 26,
@@ -415,6 +417,9 @@
         "level": 9,
         "hitpoints": 12500,
         "townHallRequired": 19,
+        "pupsOnOffense": 18,
+        "pupsOnDefense": 14,
+        "freezeTime": 5.75,
         "stats": {
           "normal": {
             "dps": 30,

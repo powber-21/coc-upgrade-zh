@@ -65,7 +65,19 @@ def slug_id(name):
 
 
 
+# 遊戲內的編號（ClashKing Assets 的 static_data），「我的升級進度」用它對應匯出的村莊資料
+DATA_IDS = {
+    "Squad Barracks": 1000106, "Spiky Tower": 1000107, "Firecracker Tower": 1000108, "Guardian Shrine": 1000105,
+    "Heroic Spell": 26000153,
+    "Barch Squad": 4000195, "Giant Wizard Squad": 4000196, "Wall Breaker Squad": 4000197, "Minion Squad": 4000198,
+    "Balloon Squad": 4000199, "Golem Witch Squad": 4000200, "Hog Rider Squad": 4000201, "Miner Squad": 4000202,
+    "Healer Squad": 4000203, "P.E.K.K.A Titan Squad": 4000204, "Dragon Squad": 4000205, "Baby Dragon Squad": 4000206,
+}
+
+
 def write(folder, d):
+    if d.get("name") in DATA_IDS:
+        d = {"id": d["id"], "dataId": DATA_IDS[d["name"]], **{k: v for k, v in d.items() if k != "id"}}
     p = os.path.join(OUT, folder, d["id"] + ".json")
     os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump(d, open(p, "w", encoding="utf8"), ensure_ascii=False, indent=2)

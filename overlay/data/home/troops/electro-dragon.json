@@ -254,7 +254,8 @@
       "stats": {
         "normal": {
           "dps": 545,
-          "damagePerShot": 1907.5
+          "damagePerShot": 1907.5,
+          "deathDamage": 155
         }
       },
       "images": {

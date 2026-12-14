@@ -1,5 +1,6 @@
 {
   "id": "hog-rider-squad",
+  "dataId": 4000201,
   "name": "Hog Rider Squad",
   "base": "home",
   "category": "squad",
@@ -46,5 +47,8 @@
       "laboratoryRequired": 17,
       "townHallRequired": 19
     }
-  ]
+  ],
+  "images": {
+    "icon": "images/home/squads/hog-rider-squad/icon.webp"
+  }
 }

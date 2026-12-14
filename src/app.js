@@ -28,9 +28,23 @@ function humanize(k) {
   if (z) return z;
   return k.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
 }
+// 資料來源裡有固定句型的英文數值（距離、秒數、英雄裝備的取得方式），套句型翻成中文
+const VALUE_PATTERNS = [
+  [/^([\d.]+) tiles?$/, "$1 格"],
+  [/^([\d.]+)s$/, "$1 秒"],
+  [/^Within ([\d.]+) tiles of Hero$/, "英雄周圍 $1 格內"],
+  [/^Blacksmith level (\d+)$/, "鐵匠鋪 $1 級解鎖"],
+  [/^Purchasable from the Trader for ([\d,]+) Gems$/, "商人處用 $1 寶石購買"],
+  [/^Purchasable from the League Shop for ([\d,]+) League Medals$/, "聯賽商店用 $1 聯賽獎牌購買"],
+  [/^Buy in (.+?)(?: Medal)? [Ee]vent for ([\d,]+) .*Medals$/, "「$1」活動用 $2 枚活動獎牌購買"],
+];
 function value(v) {
   if (v === null || v === undefined || v === "") return "";
-  if (typeof v === "string") return VALUES[v] ?? v;
+  if (typeof v === "string") {
+    if (VALUES[v] != null) return VALUES[v];
+    for (const [re, to] of VALUE_PATTERNS) if (re.test(v)) return v.replace(re, to);
+    return v;
+  }
   if (typeof v === "boolean") return VALUES[v];
   return v;
 }
@@ -65,7 +79,7 @@ const isNameCol = c => { const k = (c || "").split(".").pop(); return /^unlocked
 function nameLinks(v, base) {
   return v.split("、").map(n => {
     const all = Object.values(DATA.items), u = all.find(i => i.zh === n && i.base === base) || all.find(i => i.zh === n);
-    return u ? `<a class="nm" href="${itemHref(u.id)}">${esc(nameOf(u))}</a>` : esc(n);
+    return u ? `<a class="nm" href="${itemHref(u.id)}">${esc(nameOf(u))}</a>` : esc(value(n));
   }).join("、");
 }
 
@@ -224,10 +238,10 @@ function hallHref() {
   return `${BASE}${hallPage(base, state.hall && state.hall <= max ? state.hall : max)}/`;
 }
 // 大本營 h 級時這個項目可以有幾個（沒有數量限制的項目回傳 null）
-function countAt(it, h) {
-  if (!it.count) return null;
+function countAt(it, h, key = "count") {
+  if (!it[key]) return null;
   let best = null;
-  for (const [k, c] of Object.entries(it.count)) if (+k <= h) best = c;
+  for (const [k, c] of Object.entries(it[key])) if (+k <= h) best = c;
   return best;
 }
 const HALL_M = PAGE_ITEM.match(/^(th|bh)(\d+)$/);
@@ -320,7 +334,7 @@ function itemView(it) {
     return `${cls ? ` class="${cls}"` : ""}${t === mainT && typeof r[0] === "number" ? ` data-lv="${r[0]}"` : ""}`;
   };
   const tables = it.tables.map(t => `<section class="tbl">
-    <h3>${t.img ? `<img class="ti" src="${BASE}${t.img}" alt="${esc(t.title || "")}" loading="lazy">` : ""}${esc(t.title || "升級數據")}${discount && used.length && t.rows.some(r => r.some(v => v && typeof v === "object" && ("c" in v || "t" in v))) ? `<span class="disc dnote">(已套用月卡 -${discount}%)</span>` : ""}</h3>${t.sub ? `<p class="sub">${esc(t.sub)}</p>` : ""}
+    <h3>${t.img ? `<img class="ti" src="${BASE}${t.img}" alt="${esc(t.title || "")}" loading="lazy">` : ""}${esc(t.title || "升級數據")}${discount && used.length && t.rows.some(r => r.some(v => v && typeof v === "object" && ("c" in v || "t" in v))) ? `<span class="disc dnote">(已套用月卡 -${discount}%)</span>` : ""}</h3>${t.sub ? `<p class="sub">${esc(value(t.sub))}</p>` : ""}
     <div class="scroll"><table><thead><tr><th>${esc(t.head || "等級")}</th>${t.cols.map(c => `<th>${esc(label(c))}</th>`).join("")}</tr></thead>
     <tbody>${t.rows.map(r => `<tr${trAttr(t, r)}>${t === mainT && mineLv && mineLv[r[0]] > 1 ? `<td class="cnt">${lvCell(r[0])}<span class="mycnt">×${mineLv[r[0]]}</span></td>` : `<td>${lvCell(r[0])}</td>`}${t.cols.map((c, i) => `<td>${cell(r[i + 1], c, it.base)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`).join("");
   return `<div class="hero band"><div class="pic">${img(it)}</div>
@@ -415,8 +429,10 @@ function progress(d) {
       const secs = {};
       for (const r of t.rows) if (typeof r[0] === "number") secs[r[0]] = ti && r[ti] ? offT(r[ti].t) : 0;
       // 還沒蓋的（數量不足）、還沒解鎖的（匯出資料裡沒有）都當成 0 級
+      // 可以合併成新建築的（箭塔、加農炮），合併掉的不補：最多補到合併後剩下的數量
       const list = [...(have[id] || [])];
-      while (list.length < (countAt(it, th) ?? 1)) list.push({ lv: 0, left: null });
+      const need = countAt(it, th, "countMerged") ?? countAt(it, th) ?? 1;
+      while (list.length < need) list.push({ lv: 0, left: null });
       let time = 0, todo = 0, busy = false;
       for (const b of list) {
         if (b.lv >= goal) continue;
@@ -628,7 +644,7 @@ function faqView() {
     ["這個網站是做什麼的？", "查詢部落衝突（Clash of Clans）所有兵種、建築、法術、英雄、裝備與戰寵的升級費用、升級時間和屬性。"],
     ["資料從哪裡來？", `數據來自開源專案 <a href="https://github.com/chiefpansancolt/clash-of-clans-data" target="_blank" rel="noopener">clash-of-clans-data</a>（MIT 授權，© 2026 Christopher Pezza）${DATA.overlay ? `和 ${COCPOST}（${CC}）` : ""}。本站只負責整理成中文和方便查詢。遊戲剛改版時，資料可能要過幾天才會更新。`],
     ["多久更新一次？", "遊戲改版後，資料來源收錄新數據，本站就會跟著更新。"],
-    ["中文名稱為什麼跟遊戲裡不一樣？", "中文名稱是對照翻譯，大部分和遊戲一致，少數可能略有不同。新推出的兵種或建築，會先顯示英文名稱。"],
+    ["中文名稱和說明跟遊戲裡一樣嗎？", "名稱和說明盡量採用遊戲內的官方繁體中文；遊戲沒有提供的部分（例如部分數值欄位、新推出的內容），是本站參考其他中文資料翻譯的，可能和遊戲內略有不同。"],
     ["「我的大本營」和「月卡折扣」怎麼用？", "在兵種或建築頁按「−」「+」調成你的大本營等級，表中升不到的等級會變淡；選擇月卡折扣後，所有費用和時間會自動打折。"],
     ["「我的升級進度」怎麼用？", `在遊戲設定裡匯出村莊資料（會複製到剪貼簿），打開<a href="${BASE}progress/">我的升級進度</a>按「從剪貼簿貼上」，就會列出目前的大本營還有哪些東西沒升滿，以及建築、英雄、實驗室還要多久。資料只存在你的瀏覽器，不會上傳。`],
     ["可以像 App 一樣使用嗎？", "可以。iPhone 用 Safari 打開本站，按「分享」→「加入主畫面」，之後從主畫面打開就是全螢幕，跟 App 一樣。Android 用 Chrome 打開，按右上角選單 →「加到主畫面」。"],
@@ -647,6 +663,8 @@ function licensesView() {
       <section><h2>clash-of-clans-data</h2>
         <p>所有升級數據、屬性與圖示取自開源專案 <a href="https://github.com/chiefpansancolt/clash-of-clans-data" target="_blank" rel="noopener">clash-of-clans-data</a>，依 MIT 授權使用：</p>
         <pre class="license">${esc(DATA.license || "")}</pre></section>
+      <section><h2>ClashKing Assets</h2>
+        <p>新單位與新等級的圖示，以及遊戲內的官方繁體中文說明，取自 ${CLASHKING}（擷取自遊戲檔案，權利屬於 Supercell）。感謝 ClashKing 提供。</p></section>
       ${DATA.overlay ? `<section><h2>cocpost.com（部落驛站繼承專案）</h2>
         <p>${overlayCredit()}</p>
         <p>原資料 Copyright © 2018–2026 部落驛站（原部落衝突指導）的作者與貢獻者；Wiki 內容的貢獻者可在 <a href="https://clashofclans.fandom.com/" target="_blank" rel="noopener">Clash of Clans Wiki</a> 各條目的編輯歷史查到。本站的修改：簡體翻成繁體中文、名稱改用官方繁體譯名、欄位整理成本站格式。</p></section>` : ""}
@@ -706,11 +724,12 @@ const REPORT_URL = "https://forms.gle/DKepszRsQmkoXAE79";
 // overlay/ 補丁資料的來源（cocpost.com，CC BY-SA 4.0）：署名寫法照對方「來源與許可」頁的要求
 const CC = `<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-SA 4.0</a>`;
 const COCPOST = `<a href="https://cocpost.com/sources" target="_blank" rel="noopener">cocpost.com</a>`;
+const CLASHKING = `<a href="https://github.com/ClashKingInc/ClashKingAssets" target="_blank" rel="noopener">ClashKing Assets</a>`;
 const overlayCredit = () => DATA.overlay ? `部分數據整理自 ${COCPOST}（部落驛站繼承專案；資料源自部落驛站原作者及 Clash of Clans Wiki 貢獻者），經本站翻譯成繁體中文並轉換格式，依 ${CC} 授權使用；改編後的數據同樣以 ${CC} 釋出。` : "";
 
 function footer() {
   return `<footer><p><b>資料最後更新：${esc(DATA.updated || "")}</b></p>
-    <p>資料來源：<a href="https://github.com/chiefpansancolt/clash-of-clans-data" target="_blank" rel="noopener">clash-of-clans-data</a>，© 2026 Christopher Pezza，依 MIT 授權使用（<a href="${BASE}licenses/">授權條文</a>）。中文名稱為對照翻譯，可能與遊戲內略有不同。</p>
+    <p>資料來源：<a href="https://github.com/chiefpansancolt/clash-of-clans-data" target="_blank" rel="noopener">clash-of-clans-data</a>，© 2026 Christopher Pezza，依 MIT 授權使用（<a href="${BASE}licenses/">授權條文</a>）。部分圖示與官方中文說明取自 ${CLASHKING}。</p>
     ${DATA.overlay ? `<p>${overlayCredit()}</p>` : ""}
     <p><a href="${BASE}updates/">版本更新</a>　<a href="${BASE}faq/">常見問題</a>　<a href="${REPORT_URL}" target="_blank" rel="noopener">回報問題</a></p>
     <p>本網站為非官方粉絲內容，未經 Supercell 認可。This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy: <a href="https://www.supercell.com/fan-content-policy" target="_blank" rel="noopener">www.supercell.com/fan-content-policy</a>.</p></footer>`;
