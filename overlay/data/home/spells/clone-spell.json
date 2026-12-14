@@ -109,11 +109,11 @@
       "clonedCapacity": 38,
       "laboratoryRequired": 12,
       "townHallRequired": 14,
-      "researchCost": 8000000,
+      "researchCost": 7000000,
       "researchCostResource": "Elixir",
       "researchTime": {
-        "days": 5,
-        "hours": 0,
+        "days": 4,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       }

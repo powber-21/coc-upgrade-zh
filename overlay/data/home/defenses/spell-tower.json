@@ -88,12 +88,12 @@
       "buildCost": 11000000,
       "buildCostResource": "Gold",
       "buildTime": {
-        "days": 8,
-        "hours": 0,
+        "days": 7,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 831,
+      "xpGained": 804,
       "townHallRequired": 15,
       "stats": {
         "normal": {}
@@ -111,11 +111,11 @@
       "buildCostResource": "Gold",
       "buildTime": {
         "days": 8,
-        "hours": 12,
+        "hours": 0,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 856,
+      "xpGained": 831,
       "townHallRequired": 15,
       "stats": {
         "normal": {}

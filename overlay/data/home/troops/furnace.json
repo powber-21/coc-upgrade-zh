@@ -47,11 +47,11 @@
       "hitpoints": 1620,
       "townHallRequired": 15,
       "laboratoryRequired": 13,
-      "researchCost": 200000,
+      "researchCost": 175000,
       "researchCostResource": "Dark Elixir",
       "researchTime": {
-        "days": 9,
-        "hours": 0,
+        "days": 8,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       },

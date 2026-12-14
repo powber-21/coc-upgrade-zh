@@ -359,7 +359,7 @@
     {
       "level": 11,
       "hitpoints": 1300,
-      "buildCost": 2300000,
+      "buildCost": 2000000,
       "buildCostResource": "Gold",
       "buildTime": {
         "days": 1,
@@ -388,7 +388,7 @@
     {
       "level": 12,
       "hitpoints": 1500,
-      "buildCost": 2400000,
+      "buildCost": 2200000,
       "buildCostResource": "Gold",
       "buildTime": {
         "days": 1,
@@ -446,16 +446,16 @@
     {
       "level": 14,
       "hitpoints": 1950,
-      "buildCost": 4300000,
+      "buildCost": 3400000,
       "buildCostResource": "Gold",
       "buildTime": {
         "days": 2,
-        "hours": 12,
+        "hours": 6,
         "minutes": 0,
         "seconds": 0
       },
       "townHallRequired": 14,
-      "xpGained": 464,
+      "xpGained": 440,
       "stats": {
         "normal": {
           "dps": 48,

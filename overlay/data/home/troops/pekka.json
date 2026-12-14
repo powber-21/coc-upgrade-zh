@@ -234,11 +234,11 @@
       "hitpoints": 7200,
       "townHallRequired": 15,
       "laboratoryRequired": 13,
-      "researchCost": 10500000,
+      "researchCost": 7500000,
       "researchCostResource": "Elixir",
       "researchTime": {
         "days": 5,
-        "hours": 12,
+        "hours": 0,
         "minutes": 0,
         "seconds": 0
       },

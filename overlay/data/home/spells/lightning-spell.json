@@ -150,11 +150,11 @@
       "damage": 600,
       "laboratoryRequired": 13,
       "townHallRequired": 15,
-      "researchCost": 10000000,
+      "researchCost": 9000000,
       "researchCostResource": "Elixir",
       "researchTime": {
-        "days": 6,
-        "hours": 0,
+        "days": 5,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       }

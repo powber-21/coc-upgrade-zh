@@ -242,15 +242,15 @@
       "hitpoints": 1480,
       "capacity": 3600,
       "productionRate": 160,
-      "buildCost": 3700000,
+      "buildCost": 3000000,
       "buildCostResource": "Elixir",
       "buildTime": {
         "days": 2,
-        "hours": 12,
+        "hours": 6,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 464,
+      "xpGained": 440,
       "townHallRequired": 12,
       "images": {
         "normal": "images/home/resource-buildings/dark-elixir-drill/normal/level-9.png"
@@ -261,15 +261,15 @@
       "hitpoints": 1550,
       "capacity": 4200,
       "productionRate": 180,
-      "buildCost": 5300000,
+      "buildCost": 4400000,
       "buildCostResource": "Elixir",
       "buildTime": {
-        "days": 3,
-        "hours": 0,
+        "days": 2,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 509,
+      "xpGained": 464,
       "townHallRequired": 14,
       "images": {
         "normal": "images/home/resource-buildings/dark-elixir-drill/normal/level-10.png"

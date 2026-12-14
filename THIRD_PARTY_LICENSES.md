@@ -34,9 +34,9 @@ SOFTWARE.
 ## cocpost.com（部落驛站繼承專案）
 
 - 來源：https://cocpost.com （來源與許可：https://cocpost.com/sources ）
-- 用途：資料來源還沒收錄的 19 本更新數據（`overlay/data/`，由 `overlay/tools/` 從 cocpost 頁面整理）。資料來源的大本營有 19 級後，`build.py` 會自動停用這份補丁。
+- 用途：部分數據（`overlay/data/`，由 `overlay/tools/` 從 cocpost 頁面整理）。
 - 授權：CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0/ ）。cocpost 的資料源自部落驛站原作者（Copyright © 2018–2026 部落驛站，原部落衝突指導）及 Clash of Clans Wiki 貢獻者（Wiki 原文為 CC BY-SA 3.0）。
-- 本站的修改：簡體翻成繁體中文、名稱改用 Supercell 官方繁體譯名、欄位轉換成 clash-of-clans-data 的格式，並只採用 19 本更新相關的數值（新等級、新單位，以及 16～18 本內容的降價）。
+- 本站的修改：簡體翻成繁體中文、名稱改用 Supercell 官方繁體譯名、欄位轉換成 clash-of-clans-data 的格式，並只採用新等級、新單位，以及升級費用、時間和經驗；其他數值經遊戲內確認後才採用。
 - `overlay/data/` 裡改編後的數據同樣依 CC BY-SA 4.0 釋出。
 
 ## Supercell

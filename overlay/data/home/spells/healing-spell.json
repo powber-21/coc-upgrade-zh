@@ -155,11 +155,11 @@
       "totalHealingOnHeroes": 1240.25,
       "laboratoryRequired": 13,
       "townHallRequired": 15,
-      "researchCost": 11000000,
+      "researchCost": 10500000,
       "researchCostResource": "Elixir",
       "researchTime": {
-        "days": 6,
-        "hours": 12,
+        "days": 5,
+        "hours": 18,
         "minutes": 0,
         "seconds": 0
       }

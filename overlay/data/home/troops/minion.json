@@ -211,11 +211,11 @@
       "hitpoints": 102,
       "townHallRequired": 13,
       "laboratoryRequired": 11,
-      "researchCost": 75000,
+      "researchCost": 60000,
       "researchCostResource": "Dark Elixir",
       "researchTime": {
-        "days": 3,
-        "hours": 0,
+        "days": 2,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       },
@@ -234,11 +234,11 @@
       "hitpoints": 108,
       "townHallRequired": 14,
       "laboratoryRequired": 12,
-      "researchCost": 100000,
+      "researchCost": 80000,
       "researchCostResource": "Dark Elixir",
       "researchTime": {
-        "days": 4,
-        "hours": 0,
+        "days": 3,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       },
@@ -257,11 +257,11 @@
       "hitpoints": 114,
       "townHallRequired": 15,
       "laboratoryRequired": 13,
-      "researchCost": 115000,
+      "researchCost": 100000,
       "researchCostResource": "Dark Elixir",
       "researchTime": {
         "days": 4,
-        "hours": 12,
+        "hours": 0,
         "minutes": 0,
         "seconds": 0
       },

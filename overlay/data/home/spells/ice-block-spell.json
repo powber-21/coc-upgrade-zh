@@ -40,10 +40,10 @@
       "spellDuration": 7,
       "laboratoryRequired": 12,
       "townHallRequired": 14,
-      "researchCost": 140000,
+      "researchCost": 120000,
       "researchCostResource": "Dark Elixir",
       "researchTime": {
-        "days": 10,
+        "days": 7,
         "hours": 0,
         "minutes": 0,
         "seconds": 0
@@ -58,8 +58,8 @@
       "researchCost": 200000,
       "researchCostResource": "Dark Elixir",
       "researchTime": {
-        "days": 11,
-        "hours": 0,
+        "days": 9,
+        "hours": 18,
         "minutes": 0,
         "seconds": 0
       }

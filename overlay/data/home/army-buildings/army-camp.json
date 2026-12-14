@@ -269,15 +269,15 @@
       "level": 11,
       "hitpoints": 800,
       "housingSpace": 75,
-      "buildCost": 7500000,
+      "buildCost": 7000000,
       "buildCostResource": "Elixir",
       "buildTime": {
-        "days": 5,
-        "hours": 0,
+        "days": 4,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 657,
+      "xpGained": 623,
       "townHallRequired": 13,
       "images": {
         "normal": "images/home/army-buildings/army-camp/normal/level-11.png"
@@ -287,15 +287,15 @@
       "level": 12,
       "hitpoints": 850,
       "housingSpace": 80,
-      "buildCost": 10000000,
+      "buildCost": 8500000,
       "buildCostResource": "Elixir",
       "buildTime": {
-        "days": 6,
+        "days": 5,
         "hours": 0,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 720,
+      "xpGained": 657,
       "townHallRequired": 15,
       "images": {
         "normal": "images/home/army-buildings/army-camp/normal/level-12.png"

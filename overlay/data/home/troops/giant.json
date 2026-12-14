@@ -234,11 +234,11 @@
       "hitpoints": 2000,
       "townHallRequired": 13,
       "laboratoryRequired": 11,
-      "researchCost": 5000000,
+      "researchCost": 4600000,
       "researchCostResource": "Elixir",
       "researchTime": {
-        "days": 3,
-        "hours": 0,
+        "days": 2,
+        "hours": 18,
         "minutes": 0,
         "seconds": 0
       },
@@ -257,11 +257,11 @@
       "hitpoints": 2200,
       "townHallRequired": 15,
       "laboratoryRequired": 13,
-      "researchCost": 7500000,
+      "researchCost": 6500000,
       "researchCostResource": "Elixir",
       "researchTime": {
-        "days": 4,
-        "hours": 0,
+        "days": 3,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       },

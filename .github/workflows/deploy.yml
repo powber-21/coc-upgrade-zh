@@ -1,15 +1,15 @@
-# 每天檢查 clash-of-clans-data 有沒有更新；有的話重新產生網頁並發佈到 GitHub Pages
+# 產生網頁並發佈到 GitHub Pages。
+# clash-of-clans-data 停在 18 本（2026-12-14 起不再跟著它更新），固定使用 data-version.txt 記的版本當底，
+# 新的數值都由 overlay/（從 cocpost.com 抓）補上。要換底的版本，改 data-version.txt 即可。
 name: 更新並發佈網頁
 
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "0 20 * * *" # 每天台灣時間 04:00
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -20,64 +20,40 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    outputs:
-      skip: ${{ steps.ver.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
 
-      - name: 檢查資料有沒有更新
+      - name: 決定資料來源
         id: ver
         run: |
-          # 原作者的資料抓不到時（例如專案被刪除），改用自己 fork 的備份
+          # 原作者的資料抓不到時（例如專案被刪除），改用自己 fork 的備份；兩邊都有固定的那個版本
           SRC=https://github.com/chiefpansancolt/clash-of-clans-data.git
-          NEW=$(git ls-remote "$SRC" HEAD | cut -f1 || true)
-          if [ -z "$NEW" ]; then
+          if ! git ls-remote "$SRC" HEAD >/dev/null 2>&1; then
             SRC=https://github.com/powber-21/clash-of-clans-data.git
-            NEW=$(git ls-remote "$SRC" HEAD | cut -f1)
             echo "原作者的資料抓不到，改用備份：$SRC"
           fi
-          OLD=$(cat data-version.txt 2>/dev/null || true)
-          echo "new=$NEW" >> "$GITHUB_OUTPUT"
           echo "src=$SRC" >> "$GITHUB_OUTPUT"
-          if [ "$NEW" = "$OLD" ] && [ "${{ github.event_name }}" = "schedule" ]; then
-            echo "資料沒有變動，略過"
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          fi
 
       - uses: actions/setup-python@v5
-        if: steps.ver.outputs.skip != 'true'
         with:
           python-version: "3.12"
 
       - name: 產生網頁
-        if: steps.ver.outputs.skip != 'true'
         env:
           SRC: ${{ steps.ver.outputs.src }}
         run: |
           pip install pillow
           # 下載完整歷史，build.py 才能比對每次更新改了什麼（更新紀錄頁）
           git clone "$SRC" cocdata
+          git -C cocdata checkout --quiet "$(cat data-version.txt)"
           python build.py cocdata
 
       - uses: actions/upload-pages-artifact@v3
-        if: steps.ver.outputs.skip != 'true'
         with:
           path: site
 
-      - name: 記錄資料版本
-        if: steps.ver.outputs.skip != 'true'
-        env:
-          NEW_SHA: ${{ steps.ver.outputs.new }}
-        run: |
-          echo "$NEW_SHA" > data-version.txt
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data-version.txt
-          git diff --cached --quiet || (git commit -m "Update data to ${NEW_SHA:0:7}" && git push)
-
   deploy:
     needs: build
-    if: needs.build.outputs.skip != 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

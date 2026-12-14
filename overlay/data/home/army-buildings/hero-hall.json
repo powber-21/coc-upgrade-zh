@@ -15,15 +15,15 @@
         "barbarianKing": 10
       },
       "hitpoints": 2000,
-      "buildCost": 800000,
+      "buildCost": 30000,
       "buildCostResource": "Elixir",
       "buildTime": {
-        "days": 1,
-        "hours": 0,
+        "days": 0,
+        "hours": 1,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 293,
+      "xpGained": 60,
       "townHallRequired": 7,
       "images": {
         "normal": "images/home/army-buildings/hero-hall/normal/level-1.png",

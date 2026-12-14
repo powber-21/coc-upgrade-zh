@@ -197,15 +197,15 @@
       "level": 7,
       "hitpoints": 3500,
       "capacity": 220000,
-      "buildCost": 3800000,
+      "buildCost": 3200000,
       "buildCostResource": "Elixir",
       "buildTime": {
-        "days": 3,
-        "hours": 0,
+        "days": 2,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 509,
+      "xpGained": 464,
       "townHallRequired": 12,
       "images": {
         "normal": "images/home/resource-buildings/dark-elixir-storage/normal/level-7.png"
@@ -215,15 +215,15 @@
       "level": 8,
       "hitpoints": 3800,
       "capacity": 280000,
-      "buildCost": 5400000,
+      "buildCost": 3800000,
       "buildCostResource": "Elixir",
       "buildTime": {
-        "days": 3,
-        "hours": 12,
+        "days": 2,
+        "hours": 18,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 549,
+      "xpGained": 487,
       "townHallRequired": 13,
       "images": {
         "normal": "images/home/resource-buildings/dark-elixir-storage/normal/level-8.png"
@@ -233,15 +233,15 @@
       "level": 9,
       "hitpoints": 4100,
       "capacity": 330000,
-      "buildCost": 6600000,
+      "buildCost": 4800000,
       "buildCostResource": "Elixir",
       "buildTime": {
-        "days": 4,
-        "hours": 0,
+        "days": 3,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 587,
+      "xpGained": 549,
       "townHallRequired": 14,
       "images": {
         "normal": "images/home/resource-buildings/dark-elixir-storage/normal/level-9.png"
@@ -251,15 +251,15 @@
       "level": 10,
       "hitpoints": 4300,
       "capacity": 360000,
-      "buildCost": 8000000,
+      "buildCost": 6000000,
       "buildCostResource": "Elixir",
       "buildTime": {
-        "days": 4,
-        "hours": 12,
+        "days": 3,
+        "hours": 18,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 623,
+      "xpGained": 569,
       "townHallRequired": 15,
       "images": {
         "normal": "images/home/resource-buildings/dark-elixir-storage/normal/level-10.png"

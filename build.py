@@ -32,18 +32,8 @@ OVERLAY = os.path.join(HERE, "overlay", "data")
 OVERLAY_META = json.load(open(os.path.join(HERE, "overlay", "meta.json"), encoding="utf8"))
 
 
-def _overlay_active():
-    try:
-        th = json.load(open(os.path.join(SRC, "data/home/town-hall/town-hall.json"), encoding="utf8"))
-    except OSError:
-        return True
-    if len(th.get("levels") or []) >= OVERLAY_META["townHall"]:
-        print(f"資料來源已有 {OVERLAY_META['townHall']} 級大本營，不使用 overlay/ 補丁")
-        return False
-    return True
-
-
-USE_OVERLAY = os.path.isdir(OVERLAY) and _overlay_active()
+# overlay/ 是長期的資料來源（clash-of-clans-data 停在 18 本，之後的更新都從 cocpost 補），永遠套用
+USE_OVERLAY = os.path.isdir(OVERLAY)
 
 
 def data_files(rel_dir):

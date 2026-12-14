@@ -99,10 +99,10 @@
       "radius": 4.7,
       "laboratoryRequired": 12,
       "townHallRequired": 14,
-      "researchCost": 120000,
+      "researchCost": 110000,
       "researchCostResource": "Dark Elixir",
       "researchTime": {
-        "days": 8,
+        "days": 7,
         "hours": 0,
         "minutes": 0,
         "seconds": 0

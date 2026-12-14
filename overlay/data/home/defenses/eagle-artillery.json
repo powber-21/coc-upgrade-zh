@@ -116,13 +116,13 @@
       "buildCost": 9000000,
       "buildCostResource": "Gold",
       "buildTime": {
-        "days": 7,
+        "days": 6,
         "hours": 0,
         "minutes": 0,
         "seconds": 0
       },
       "townHallRequired": 12,
-      "xpGained": 777,
+      "xpGained": 720,
       "stats": {
         "normal": {
           "dps": 82.5,
@@ -142,13 +142,13 @@
       "buildCost": 10000000,
       "buildCostResource": "Gold",
       "buildTime": {
-        "days": 7,
+        "days": 6,
         "hours": 12,
         "minutes": 0,
         "seconds": 0
       },
       "townHallRequired": 13,
-      "xpGained": 804,
+      "xpGained": 749,
       "stats": {
         "normal": {
           "dps": 105,
@@ -168,13 +168,13 @@
       "buildCost": 12000000,
       "buildCostResource": "Gold",
       "buildTime": {
-        "days": 8,
+        "days": 7,
         "hours": 0,
         "minutes": 0,
         "seconds": 0
       },
       "townHallRequired": 14,
-      "xpGained": 831,
+      "xpGained": 777,
       "stats": {
         "normal": {
           "dps": 127.5,
@@ -194,13 +194,13 @@
       "buildCost": 13000000,
       "buildCostResource": "Gold",
       "buildTime": {
-        "days": 9,
+        "days": 8,
         "hours": 0,
         "minutes": 0,
         "seconds": 0
       },
       "townHallRequired": 15,
-      "xpGained": 881,
+      "xpGained": 831,
       "stats": {
         "normal": {
           "dps": 142.5,

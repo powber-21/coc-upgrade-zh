@@ -213,15 +213,15 @@
     {
       "level": 7,
       "hitpoints": 1600,
-      "buildCost": 4000000,
+      "buildCost": 3300000,
       "buildCostResource": "Gold",
       "buildTime": {
-        "days": 3,
-        "hours": 0,
+        "days": 2,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 509,
+      "xpGained": 464,
       "townHallRequired": 12,
       "deathDamage": 400,
       "stats": {
@@ -237,15 +237,15 @@
     {
       "level": 8,
       "hitpoints": 1900,
-      "buildCost": 5000000,
+      "buildCost": 3600000,
       "buildCostResource": "Gold",
       "buildTime": {
-        "days": 3,
-        "hours": 12,
+        "days": 2,
+        "hours": 18,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 587,
+      "xpGained": 487,
       "townHallRequired": 13,
       "deathDamage": 450,
       "stats": {
@@ -261,15 +261,15 @@
     {
       "level": 9,
       "hitpoints": 2300,
-      "buildCost": 6000000,
+      "buildCost": 5000000,
       "buildCostResource": "Gold",
       "buildTime": {
-        "days": 4,
-        "hours": 0,
+        "days": 3,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 623,
+      "xpGained": 549,
       "townHallRequired": 14,
       "deathDamage": 500,
       "stats": {
@@ -285,15 +285,15 @@
     {
       "level": 10,
       "hitpoints": 2500,
-      "buildCost": 7000000,
+      "buildCost": 5500000,
       "buildCostResource": "Gold",
       "buildTime": {
-        "days": 4,
-        "hours": 12,
+        "days": 3,
+        "hours": 18,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 640,
+      "xpGained": 569,
       "townHallRequired": 15,
       "deathDamage": 550,
       "stats": {

@@ -330,12 +330,12 @@
       "buildCost": 9000000,
       "buildCostResource": "Gold",
       "buildTime": {
-        "days": 7,
-        "hours": 0,
+        "days": 6,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 777,
+      "xpGained": 749,
       "maxBuildings": 94,
       "maxTraps": 39,
       "storageCapacity": {
@@ -382,15 +382,15 @@
     {
       "level": 14,
       "hitpoints": 8900,
-      "buildCost": 12000000,
+      "buildCost": 11500000,
       "buildCostResource": "Gold",
       "buildTime": {
         "days": 7,
-        "hours": 12,
+        "hours": 0,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 804,
+      "xpGained": 777,
       "maxBuildings": 95,
       "maxTraps": 44,
       "storageCapacity": {
@@ -442,12 +442,12 @@
       "buildCost": 13000000,
       "buildCostResource": "Gold",
       "buildTime": {
-        "days": 8,
-        "hours": 0,
+        "days": 7,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 831,
+      "xpGained": 804,
       "maxBuildings": 98,
       "maxTraps": 44,
       "storageCapacity": {
@@ -499,12 +499,12 @@
       "buildCost": 15000000,
       "buildCostResource": "Gold",
       "buildTime": {
-        "days": 9,
-        "hours": 0,
+        "days": 8,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 881,
+      "xpGained": 856,
       "maxBuildings": 94,
       "maxTraps": 44,
       "storageCapacity": {

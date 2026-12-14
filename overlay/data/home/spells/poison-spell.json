@@ -142,8 +142,8 @@
       "researchCost": 100000,
       "researchCostResource": "Dark Elixir",
       "researchTime": {
-        "days": 6,
-        "hours": 12,
+        "days": 5,
+        "hours": 18,
         "minutes": 0,
         "seconds": 0
       }

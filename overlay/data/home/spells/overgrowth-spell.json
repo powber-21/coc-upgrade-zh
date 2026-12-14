@@ -52,11 +52,11 @@
       "spellDuration": 24,
       "laboratoryRequired": 12,
       "townHallRequired": 14,
-      "researchCost": 125000,
+      "researchCost": 110000,
       "researchCostResource": "Dark Elixir",
       "researchTime": {
-        "days": 8,
-        "hours": 12,
+        "days": 7,
+        "hours": 0,
         "minutes": 0,
         "seconds": 0
       }

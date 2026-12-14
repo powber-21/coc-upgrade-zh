@@ -205,28 +205,6 @@ def xp_for(secs):
     return int(math.isqrt(secs))
 
 
-_HH = {l["level"]: l.get("townHallRequired") for l in json.load(open(os.path.join(DATA, "home/army-buildings/hero-hall.json"), encoding="utf8"))["levels"]}
-_PH = {l["level"]: l.get("townHallRequired") for l in json.load(open(os.path.join(DATA, "home/army-buildings/pet-house.json"), encoding="utf8"))["levels"]}
-
-
-def th_of(d, sub, level):
-    """這個等級在幾本解鎖（官方降價只針對 16～18 本的內容）。"""
-    if d.get("id") == "town-hall":
-        return level - 1
-    lv = next((l for l in d["levels"] if l["level"] == level and not l.get("supercharge")), None)  # 超級部隊跟原兵種同等級
-    if not sub:
-        lv = lv
-    if not lv:
-        return None
-    if lv.get("townHallRequired"):
-        return lv["townHallRequired"]
-    if lv.get("heroHallLevelRequired"):
-        return _HH.get(lv["heroHallLevelRequired"])
-    if lv.get("petHouseLevelRequired"):
-        return _PH.get(lv["petHouseLevelRequired"])
-    return None
-
-
 def update_item(slug, d, sub, log):
     """Mutates d (or d[sub]); returns True if anything changed."""
     page = P[slug]
@@ -253,8 +231,9 @@ def update_item(slug, d, sub, log):
             v, flag = val(r[i])
             if v is None or flag == "stale" or same(old, v):
                 continue
-            t = th_of(d, sub, lv["level"])
-            if not re.search(r"(Cost|Time|xpGained|Ore)$", p) or t is None or not 16 <= t <= 18:
+            # 費用、時間、經驗：所有等級都用 cocpost。原本只套用官方公告的 16～18 本降價，
+            # 但玩家在遊戲內抽查 12～15 本的 4 個等級（2026-12-14）都跟 cocpost 相同，原本資料漏了之前的降價
+            if not re.search(r"(Cost|Time|xpGained|Ore)$", p):
                 ch["notApplied"].append([lv["level"], p, old if not isinstance(old, dict) else cd.secs(old), v if not isinstance(v, dict) else v["t"]])
                 continue
             if isinstance(v, str) or (isinstance(old, dict) != isinstance(v, dict)):
@@ -360,7 +339,7 @@ def main():
         d = files[rel]
         if update_item(slug, d, sub, log):
             d.setdefault("_touched", True)
-    # 經過確認、要改用 cocpost 數值的差異（預設只套用 16～18 本的費用和時間）
+    # 經過確認、要改用 cocpost 數值的差異（預設只套用費用、時間、經驗）
     # - 攻城烈焰車每秒傷害：玩家在遊戲內確認 4 級是 168（2026-12-14），跟 cocpost 相同
     VERIFIED = {"0245-Flame-Flinger": ("damagePerSecond",)}
     # - 攻城機器解鎖等級的所需大本營：資料來源自己的工坊數據（第 n 級解鎖哪台、要幾本）跟 cocpost 一致，

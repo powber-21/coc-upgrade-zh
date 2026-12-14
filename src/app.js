@@ -626,8 +626,8 @@ function faqView() {
   crumbs([]);  // 路徑只顯示「首頁」，目前這頁由右上角亮起來的連結表示
   const qa = [
     ["這個網站是做什麼的？", "查詢部落衝突（Clash of Clans）所有兵種、建築、法術、英雄、裝備與戰寵的升級費用、升級時間和屬性。"],
-    ["資料從哪裡來？", `數據來自開源專案 <a href="https://github.com/chiefpansancolt/clash-of-clans-data" target="_blank" rel="noopener">clash-of-clans-data</a>（MIT 授權，© 2026 Christopher Pezza）。本站只負責整理成中文和方便查詢，數字和原始資料一致。遊戲剛改版時，資料可能要過幾天才會更新。${DATA.overlay ? `資料來源還沒收錄的 19 本更新，暫時改用 ${COCPOST} 整理的數據（${CC}），資料來源跟上後會自動切回。` : ""}`],
-    ["多久更新一次？", "每天自動檢查一次，資料來源一更新，本站隔天就會跟著更新。"],
+    ["資料從哪裡來？", `數據來自開源專案 <a href="https://github.com/chiefpansancolt/clash-of-clans-data" target="_blank" rel="noopener">clash-of-clans-data</a>（MIT 授權，© 2026 Christopher Pezza）${DATA.overlay ? `和 ${COCPOST}（${CC}）` : ""}。本站只負責整理成中文和方便查詢。遊戲剛改版時，資料可能要過幾天才會更新。`],
+    ["多久更新一次？", "遊戲改版後，資料來源收錄新數據，本站就會跟著更新。"],
     ["中文名稱為什麼跟遊戲裡不一樣？", "中文名稱是對照翻譯，大部分和遊戲一致，少數可能略有不同。新推出的兵種或建築，會先顯示英文名稱。"],
     ["「我的大本營」和「月卡折扣」怎麼用？", "在兵種或建築頁按「−」「+」調成你的大本營等級，表中升不到的等級會變淡；選擇月卡折扣後，所有費用和時間會自動打折。"],
     ["「我的升級進度」怎麼用？", `在遊戲設定裡匯出村莊資料（會複製到剪貼簿），打開<a href="${BASE}progress/">我的升級進度</a>按「從剪貼簿貼上」，就會列出目前的大本營還有哪些東西沒升滿，以及建築、英雄、實驗室還要多久。資料只存在你的瀏覽器，不會上傳。`],
@@ -649,7 +649,7 @@ function licensesView() {
         <pre class="license">${esc(DATA.license || "")}</pre></section>
       ${DATA.overlay ? `<section><h2>cocpost.com（部落驛站繼承專案）</h2>
         <p>${overlayCredit()}</p>
-        <p>原資料 Copyright © 2018–2026 部落驛站（原部落衝突指導）的作者與貢獻者；Wiki 內容的貢獻者可在 <a href="https://clashofclans.fandom.com/" target="_blank" rel="noopener">Clash of Clans Wiki</a> 各條目的編輯歷史查到。本站的修改：簡體翻成繁體中文、名稱改用官方繁體譯名、欄位整理成本站格式，並只採用 19 本更新相關的數值。</p></section>` : ""}
+        <p>原資料 Copyright © 2018–2026 部落驛站（原部落衝突指導）的作者與貢獻者；Wiki 內容的貢獻者可在 <a href="https://clashofclans.fandom.com/" target="_blank" rel="noopener">Clash of Clans Wiki</a> 各條目的編輯歷史查到。本站的修改：簡體翻成繁體中文、名稱改用官方繁體譯名、欄位整理成本站格式。</p></section>` : ""}
     </div>`;
 }
 
@@ -703,10 +703,10 @@ const logRecent = () => DATA.log && DATA.log.length && Date.now() - new Date(DAT
 // 回報問題：Google 表單
 const REPORT_URL = "https://forms.gle/DKepszRsQmkoXAE79";
 
-// 19 本補丁資料的來源（cocpost.com，CC BY-SA 4.0）：署名寫法照對方「來源與許可」頁的要求
+// overlay/ 補丁資料的來源（cocpost.com，CC BY-SA 4.0）：署名寫法照對方「來源與許可」頁的要求
 const CC = `<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-SA 4.0</a>`;
 const COCPOST = `<a href="https://cocpost.com/sources" target="_blank" rel="noopener">cocpost.com</a>`;
-const overlayCredit = () => DATA.overlay ? `19 本更新的數據整理自 ${COCPOST}（部落驛站繼承專案；資料源自部落驛站原作者及 Clash of Clans Wiki 貢獻者），經本站翻譯成繁體中文並轉換格式，依 ${CC} 授權使用；改編後的數據同樣以 ${CC} 釋出。` : "";
+const overlayCredit = () => DATA.overlay ? `部分數據整理自 ${COCPOST}（部落驛站繼承專案；資料源自部落驛站原作者及 Clash of Clans Wiki 貢獻者），經本站翻譯成繁體中文並轉換格式，依 ${CC} 授權使用；改編後的數據同樣以 ${CC} 釋出。` : "";
 
 function footer() {
   return `<footer><p><b>資料最後更新：${esc(DATA.updated || "")}</b></p>

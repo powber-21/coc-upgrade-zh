@@ -215,7 +215,7 @@
       "level": 8,
       "hitpoints": 850,
       "unlockedUnit": "Ice Golem",
-      "buildCost": 7000000,
+      "buildCost": 6000000,
       "buildCostResource": "Elixir",
       "buildTime": {
         "days": 6,
@@ -287,7 +287,7 @@
       "level": 12,
       "hitpoints": 1050,
       "unlockedUnit": "Furnace",
-      "buildCost": 20000000,
+      "buildCost": 14000000,
       "buildCostResource": "Elixir",
       "buildTime": {
         "days": 9,

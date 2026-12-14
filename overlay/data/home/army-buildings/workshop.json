@@ -109,15 +109,15 @@
       "unlockedSiegeMachine": "Battle Blimp",
       "siegeMachineCapacity": 2,
       "hitpoints": 1100,
-      "buildCost": 3700000,
+      "buildCost": 3100000,
       "buildCostResource": "Elixir",
       "buildTime": {
-        "days": 3,
-        "hours": 0,
+        "days": 2,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 509,
+      "xpGained": 464,
       "townHallRequired": 12,
       "images": {
         "normal": "images/home/army-buildings/workshop/normal/level-2.png"
@@ -128,15 +128,15 @@
       "unlockedSiegeMachine": "Stone Slammer",
       "siegeMachineCapacity": 3,
       "hitpoints": 1200,
-      "buildCost": 5000000,
+      "buildCost": 3600000,
       "buildCostResource": "Elixir",
       "buildTime": {
-        "days": 3,
-        "hours": 12,
+        "days": 2,
+        "hours": 18,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 549,
+      "xpGained": 487,
       "townHallRequired": 12,
       "images": {
         "normal": "images/home/army-buildings/workshop/normal/level-3.png"
@@ -147,15 +147,15 @@
       "unlockedSiegeMachine": "Siege Barracks",
       "siegeMachineCapacity": 3,
       "hitpoints": 1300,
-      "buildCost": 8700000,
+      "buildCost": 6500000,
       "buildCostResource": "Elixir",
       "buildTime": {
-        "days": 4,
+        "days": 3,
         "hours": 0,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 587,
+      "xpGained": 509,
       "townHallRequired": 13,
       "images": {
         "normal": "images/home/army-buildings/workshop/normal/level-4.png"
@@ -166,15 +166,15 @@
       "unlockedSiegeMachine": "Log Launcher",
       "siegeMachineCapacity": 3,
       "hitpoints": 1400,
-      "buildCost": 9000000,
+      "buildCost": 8000000,
       "buildCostResource": "Elixir",
       "buildTime": {
-        "days": 5,
-        "hours": 0,
+        "days": 4,
+        "hours": 12,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 657,
+      "xpGained": 623,
       "townHallRequired": 13,
       "images": {
         "normal": "images/home/army-buildings/workshop/normal/level-5.png"
@@ -185,15 +185,15 @@
       "unlockedSiegeMachine": "Flame Flinger",
       "siegeMachineCapacity": 3,
       "hitpoints": 1500,
-      "buildCost": 10000000,
+      "buildCost": 8500000,
       "buildCostResource": "Elixir",
       "buildTime": {
-        "days": 5,
-        "hours": 12,
+        "days": 4,
+        "hours": 18,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 689,
+      "xpGained": 640,
       "townHallRequired": 14,
       "images": {
         "normal": "images/home/army-buildings/workshop/normal/level-6.png"
@@ -204,15 +204,15 @@
       "unlockedSiegeMachine": "Battle Drill",
       "siegeMachineCapacity": 3,
       "hitpoints": 1600,
-      "buildCost": 11000000,
+      "buildCost": 9500000,
       "buildCostResource": "Elixir",
       "buildTime": {
-        "days": 6,
+        "days": 5,
         "hours": 0,
         "minutes": 0,
         "seconds": 0
       },
-      "xpGained": 720,
+      "xpGained": 657,
       "townHallRequired": 15,
       "images": {
         "normal": "images/home/army-buildings/workshop/normal/level-7.png"
