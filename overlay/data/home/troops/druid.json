@@ -140,8 +140,8 @@
       },
       "stats": {
         "normal": {
-          "healingPerSecond": 100,
-          "healingPerPulse": 100,
+          "healingPerSecond": 105,
+          "healingPerPulse": 105,
           "healingPerSecondOnHeroes": 115,
           "healingPerPulseOnHeroes": 115
         }

@@ -392,7 +392,10 @@ def main():
             d.setdefault("_touched", True)
     # 經過確認、要改用 cocpost 數值的差異（預設只套用費用、時間、經驗）
     # - 攻城烈焰車每秒傷害：玩家在遊戲內確認 4 級是 168（2026-12-14），跟 cocpost 相同
-    VERIFIED = {"0245-Flame-Flinger": ("damagePerSecond",)}
+    VERIFIED = {"0245-Flame-Flinger": ("damagePerSecond",),
+                # 德魯伊治療量：1、2 級玩家在遊戲內確認兩邊相同；5 級（100 vs 105）玩家還升不到，
+                # 2026-12-14 決定採用 cocpost（1～4 級每級加 5，105 比較合理）
+                "008a-Druid": ("stats.normal.healingPerSecond", "stats.normal.healingPerPulse")}
     # - 攻城機器解鎖等級的所需大本營：資料來源自己的工坊數據（第 n 級解鎖哪台、要幾本）跟 cocpost 一致，
     #   攻城機器檔卻多寫了 1 本；只改等於工坊解鎖大本營的那幾級
     ws = json.load(open(os.path.join(DATA, "home/army-buildings/workshop.json"), encoding="utf8"))
