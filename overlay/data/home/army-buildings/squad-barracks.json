@@ -1,0 +1,239 @@
+{
+  "id": "squad-barracks",
+  "name": "Squad Barracks",
+  "base": "home",
+  "category": "army",
+  "size": "3x3",
+  "availablePerTownHall": [
+    {
+      "townHallLevel": 8,
+      "count": 1
+    },
+    {
+      "townHallLevel": 9,
+      "count": 1
+    },
+    {
+      "townHallLevel": 10,
+      "count": 1
+    },
+    {
+      "townHallLevel": 11,
+      "count": 1
+    },
+    {
+      "townHallLevel": 12,
+      "count": 1
+    },
+    {
+      "townHallLevel": 13,
+      "count": 1
+    },
+    {
+      "townHallLevel": 14,
+      "count": 1
+    },
+    {
+      "townHallLevel": 15,
+      "count": 1
+    },
+    {
+      "townHallLevel": 16,
+      "count": 1
+    },
+    {
+      "townHallLevel": 17,
+      "count": 1
+    },
+    {
+      "townHallLevel": 18,
+      "count": 1
+    },
+    {
+      "townHallLevel": 19,
+      "count": 1
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "hitpoints": 500,
+      "unlockedUnit": "Barch Squad",
+      "buildCost": 1700000,
+      "buildCostResource": "Elixir",
+      "buildTime": {
+        "days": 2,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "xpGained": 415,
+      "townHallRequired": 8
+    },
+    {
+      "level": 2,
+      "hitpoints": 560,
+      "unlockedUnit": "Giant Wizard Squad",
+      "buildCost": 3000000,
+      "buildCostResource": "Elixir",
+      "buildTime": {
+        "days": 3,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "xpGained": 509,
+      "townHallRequired": 9
+    },
+    {
+      "level": 3,
+      "hitpoints": 620,
+      "unlockedUnit": "Wall Breaker Squad",
+      "buildCost": 3800000,
+      "buildCostResource": "Elixir",
+      "buildTime": {
+        "days": 5,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "xpGained": 657,
+      "townHallRequired": 10
+    },
+    {
+      "level": 4,
+      "hitpoints": 680,
+      "unlockedUnit": "Minion Squad",
+      "buildCost": 6000000,
+      "buildCostResource": "Elixir",
+      "buildTime": {
+        "days": 6,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "xpGained": 720,
+      "townHallRequired": 11
+    },
+    {
+      "level": 5,
+      "hitpoints": 740,
+      "unlockedUnit": "Balloon Squad",
+      "buildCost": 7500000,
+      "buildCostResource": "Elixir",
+      "buildTime": {
+        "days": 7,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "xpGained": 777,
+      "townHallRequired": 12
+    },
+    {
+      "level": 6,
+      "hitpoints": 800,
+      "unlockedUnit": "Golem Witch Squad",
+      "buildCost": 10000000,
+      "buildCostResource": "Elixir",
+      "buildTime": {
+        "days": 7,
+        "hours": 12,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "xpGained": 804,
+      "townHallRequired": 13
+    },
+    {
+      "level": 7,
+      "hitpoints": 860,
+      "unlockedUnit": "Hog Rider Squad",
+      "buildCost": 12500000,
+      "buildCostResource": "Elixir",
+      "buildTime": {
+        "days": 8,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "xpGained": 831,
+      "townHallRequired": 14
+    },
+    {
+      "level": 8,
+      "hitpoints": 920,
+      "unlockedUnit": "Miner Squad",
+      "buildCost": 15000000,
+      "buildCostResource": "Elixir",
+      "buildTime": {
+        "days": 9,
+        "hours": 12,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "xpGained": 905,
+      "townHallRequired": 15
+    },
+    {
+      "level": 9,
+      "hitpoints": 980,
+      "unlockedUnit": "Healer Squad",
+      "buildCost": 16000000,
+      "buildCostResource": "Elixir",
+      "buildTime": {
+        "days": 10,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "xpGained": 929,
+      "townHallRequired": 16
+    },
+    {
+      "level": 10,
+      "hitpoints": 1040,
+      "unlockedUnit": "P.E.K.K.A Titan Squad",
+      "buildCost": 20000000,
+      "buildCostResource": "Elixir",
+      "buildTime": {
+        "days": 11,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "xpGained": 974,
+      "townHallRequired": 17
+    },
+    {
+      "level": 11,
+      "hitpoints": 1100,
+      "unlockedUnit": "Dragon Squad",
+      "buildCost": 26000000,
+      "buildCostResource": "Elixir",
+      "buildTime": {
+        "days": 13,
+        "hours": 12,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "xpGained": 1080,
+      "townHallRequired": 18
+    },
+    {
+      "level": 12,
+      "hitpoints": 1160,
+      "unlockedUnit": "Baby Dragon Squad",
+      "buildCost": 32000000,
+      "buildCostResource": "Elixir",
+      "buildTime": {
+        "days": 16,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "xpGained": 1175,
+      "townHallRequired": 19
+    }
+  ]
+}

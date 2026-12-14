@@ -1,0 +1,54 @@
+{
+  "id": "dragon-squad",
+  "name": "Dragon Squad",
+  "base": "home",
+  "category": "squad",
+  "squadBarracksLevelRequired": 11,
+  "members": [
+    {
+      "name": "Dragon",
+      "count": 2
+    },
+    {
+      "name": "Dragon Rider",
+      "count": 2
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "housingSpace": 85,
+      "townHallRequired": 18
+    },
+    {
+      "level": 2,
+      "housingSpace": 85,
+      "squadAbility": "護盾開場：部署後無敵 2 秒",
+      "researchCost": 29500000,
+      "researchCostResource": "Elixir",
+      "researchTime": {
+        "days": 14,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "laboratoryRequired": 17,
+      "townHallRequired": 19
+    },
+    {
+      "level": 3,
+      "housingSpace": 85,
+      "squadAbility": "護盾開場：部署後無敵 3 秒",
+      "researchCost": 32000000,
+      "researchCostResource": "Elixir",
+      "researchTime": {
+        "days": 16,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "laboratoryRequired": 17,
+      "townHallRequired": 19
+    }
+  ]
+}

@@ -25,6 +25,42 @@ OUT = os.path.join(HERE, "site")
 ZH = json.load(open(os.path.join(HERE, "zh.json"), encoding="utf8"))
 ZH_NAMES = ZH["names"]
 
+# 補丁資料（overlay/）：資料來源還沒收錄的 19 本更新，整理自 cocpost.com。
+# overlay/data/ 的檔案和資料來源的 data/ 同路徑時取代它，沒有的就新增。
+# 資料來源自己的大本營已經有 19 級時，代表它跟上了，補丁自動停用。
+OVERLAY = os.path.join(HERE, "overlay", "data")
+OVERLAY_META = json.load(open(os.path.join(HERE, "overlay", "meta.json"), encoding="utf8"))
+
+
+def _overlay_active():
+    try:
+        th = json.load(open(os.path.join(SRC, "data/home/town-hall/town-hall.json"), encoding="utf8"))
+    except OSError:
+        return True
+    if len(th.get("levels") or []) >= OVERLAY_META["townHall"]:
+        print(f"資料來源已有 {OVERLAY_META['townHall']} 級大本營，不使用 overlay/ 補丁")
+        return False
+    return True
+
+
+USE_OVERLAY = os.path.isdir(OVERLAY) and _overlay_active()
+
+
+def data_files(rel_dir):
+    """data/ 底下某個資料夾的 JSON 檔（rel_dir 例如 "home/troops"），疊加補丁後依檔名排序。"""
+    files = {os.path.basename(p): p for p in glob.glob(os.path.join(SRC, "data", rel_dir, "*.json"))}
+    if USE_OVERLAY:
+        files.update({os.path.basename(p): p for p in glob.glob(os.path.join(OVERLAY, rel_dir, "*.json"))})
+    return [files[k] for k in sorted(files)]
+
+
+def overlay_rel_files():
+    """補丁裡的每個檔案，相對於 data/ 的路徑（例如 home/troops/archer.json）。"""
+    if not USE_OVERLAY:
+        return []
+    return sorted(os.path.relpath(p, OVERLAY).replace(os.sep, "/")
+                  for p in glob.glob(os.path.join(OVERLAY, "**", "*.json"), recursive=True))
+
 # (base, 資料夾, 中文分類名)，順序即顯示順序
 GROUPS = [
     ("home", "town-hall", "大本營"),
@@ -36,6 +72,7 @@ GROUPS = [
     ("home", "army-buildings", "軍隊建築"),
     ("home", "troops", "兵種"),
     ("home", "super-troops", "超級部隊"),
+    ("home", "squads", "小隊"),
     ("home", "spells", "法術"),
     ("home", "siege-machines", "攻城機器"),
     ("home", "heroes", "英雄"),
@@ -364,6 +401,10 @@ def items_at(rev, path):
         d = json.loads(git_src("show", f"{rev}:{path}"))
     except (subprocess.CalledProcessError, ValueError):
         return {}
+    return items_of(d, path)
+
+
+def items_of(d, path):
     if not isinstance(d, dict) or not d.get("id") or not (d.get("levels") or d.get("modules")):
         return {}
     base = path.split("/")[1]
@@ -377,7 +418,8 @@ def diff_item(old, new):
     """比對同一個項目的新舊版本，列出新增的等級和改變的數值。"""
     same = lambda a, b: (a in (None, "")) and (b in (None, "")) or a == b
     ch = []
-    key = lambda t: t.get("en") or t.get("title") or ""
+    # 同一個武器在不同大本營等級各有一張表（英文名稱相同），所以要連標題一起比
+    key = lambda t: f"{t.get('en') or ''}|{t.get('title') or ''}"
     olds = {key(t): t for t in old["tables"]}
     # 整個新增的召喚單位只寫「新增」，不再逐項列出它的屬性
     fresh = tuple(camel(t["en"]) + "." for t in new["tables"] if t.get("en") and key(t) not in olds)
@@ -443,6 +485,25 @@ def changelog(ids):
                             entries[uid] = {"id": uid, "ch": ch}
             if entries:
                 log.append({"date": day, "items": sorted(entries.values(), key=lambda e: order[e["id"]])})
+        # 補丁的內容也算一次更新：拿資料來源目前的檔案跟補丁比
+        if USE_OVERLAY:
+            entries = {}
+            for rel in overlay_rel_files():
+                src = os.path.join(SRC, "data", rel)
+                old = items_of(json.load(open(src, encoding="utf8")), "data/" + rel) if os.path.exists(src) else {}
+                new = items_of(json.load(open(os.path.join(OVERLAY, rel), encoding="utf8")), "data/" + rel)
+                for uid, it in new.items():
+                    if uid not in order:
+                        continue
+                    if uid not in old:
+                        entries[uid] = {"id": uid, "new": 1}
+                    else:
+                        ch = diff_item(old[uid], it)
+                        if ch:
+                            entries[uid] = {"id": uid, "ch": ch}
+            if entries:
+                log.append({"date": OVERLAY_META["gameUpdate"], "items": sorted(entries.values(), key=lambda e: order[e["id"]])})
+                log.sort(key=lambda e: e["date"], reverse=True)
     finally:
         NO_THUMB.clear()
     return log
@@ -512,7 +573,13 @@ def make_share_images():
 
 
 def data_date():
-    """資料最後更新的日期：資料來源 CHANGELOG 裡最新一版的發布日期（找不到就用最後一次提交的日期）。"""
+    """資料最後更新的日期；有用補丁時取補丁和資料來源較新的那個。"""
+    d = src_date()
+    return max(d, OVERLAY_META["updated"]) if USE_OVERLAY else d
+
+
+def src_date():
+    """資料來源 CHANGELOG 裡最新一版的發布日期（找不到就用最後一次提交的日期）。"""
     import datetime, re, subprocess
     try:
         m = re.search(r"^## \[[^\]]+\] [-—] (\d{4}-\d{2}-\d{2})", open(os.path.join(SRC, "CHANGELOG.md"), encoding="utf8").read(), re.M)
@@ -555,7 +622,7 @@ def main():
         gkey = f"{base}/{folder}"
         ids = []
         if folder == "super-troops":
-            for f in sorted(glob.glob(os.path.join(SRC, "data/home/troops/*.json"))):
+            for f in data_files("home/troops"):
                 d = json.load(open(f, encoding="utf8"))
                 st = d.get("superTroop")
                 if not st:
@@ -577,14 +644,15 @@ def main():
             ids.sort(key=lambda i: order[items[i]["from"]])
             groups.append({"key": gkey, "base": "home", "zh": zh, "items": ids})
             continue
-        for f in sorted(glob.glob(os.path.join(SRC, "data", base, folder, "*.json"))):
+        for f in data_files(f"{base}/{folder}" if folder else base):
             d = json.load(open(f, encoding="utf8"))
             if not isinstance(d, dict) or not (d.get("levels") or d.get("modules")):
                 continue
             uid = f"{base}-{d['id']}"
             items[uid] = make_item(d, base, gkey, uid)
             ids.append(uid)
-            order[uid] = d.get("dataId") or 10**10
+            # 新單位沒有遊戲內編號，排在同一類的最後（依檔案順序）
+            order[uid] = d.get("dataId") or 10**10 + len(ids)
         # dataId 依遊戲內解鎖順序遞增，用它排序才會跟遊戲一樣
         ids.sort(key=lambda i: order[i])
         groups.append({"key": gkey, "base": base, "zh": zh, "items": ids})
@@ -636,7 +704,9 @@ def main():
 
     data = {"groups": groups, "items": items, "res": {k: thumb(v, 48, inline=True) for k, v in RES_ICONS.items()},
             "updated": data_date(), "log": changelog([i for g in groups for i in g["items"]]),
-            "zh": {k: ZH[k] for k in ("labels", "modes", "values")}, "license": license_text()}
+            "zh": {k: ZH[k] for k in ("labels", "modes", "values")}, "license": license_text(),
+            # 有用補丁時，頁尾和授權條文頁要註明 cocpost（CC BY-SA 4.0）
+            "overlay": OVERLAY_META if USE_OVERLAY else None}
     write_site(data)
 
 

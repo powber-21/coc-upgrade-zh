@@ -1,0 +1,54 @@
+{
+  "id": "pekka-titan-squad",
+  "name": "P.E.K.K.A Titan Squad",
+  "base": "home",
+  "category": "squad",
+  "squadBarracksLevelRequired": 10,
+  "members": [
+    {
+      "name": "P.E.K.K.A",
+      "count": 1
+    },
+    {
+      "name": "Electro Titan",
+      "count": 1
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "housingSpace": 46,
+      "townHallRequired": 17
+    },
+    {
+      "level": 2,
+      "housingSpace": 46,
+      "squadAbility": "集火攻擊：全隊攻擊同一目標",
+      "researchCost": 28000000,
+      "researchCostResource": "Elixir",
+      "researchTime": {
+        "days": 13,
+        "hours": 6,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "laboratoryRequired": 17,
+      "townHallRequired": 19
+    },
+    {
+      "level": 3,
+      "housingSpace": 44,
+      "squadAbility": "集火攻擊：全隊攻擊同一目標",
+      "researchCost": 32000000,
+      "researchCostResource": "Elixir",
+      "researchTime": {
+        "days": 15,
+        "hours": 6,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "laboratoryRequired": 17,
+      "townHallRequired": 19
+    }
+  ]
+}

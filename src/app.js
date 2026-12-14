@@ -122,6 +122,7 @@ function homeTech() {
     sec("聖水兵", t.filter(x => !dark(x, "troopType"))),
     sec("闇黑兵", t.filter(x => dark(x, "troopType"))),
     sec("超級部隊", G("home/super-troops")),
+    sec("小隊", G("home/squads")),
     sec("法術", s.filter(x => !dark(x, "spellType"))),
     sec("闇黑法術", s.filter(x => dark(x, "spellType"))),
     sec("攻城機器", G("home/siege-machines")),
@@ -625,7 +626,7 @@ function faqView() {
   crumbs([]);  // 路徑只顯示「首頁」，目前這頁由右上角亮起來的連結表示
   const qa = [
     ["這個網站是做什麼的？", "查詢部落衝突（Clash of Clans）所有兵種、建築、法術、英雄、裝備與戰寵的升級費用、升級時間和屬性。"],
-    ["資料從哪裡來？", `數據來自開源專案 <a href="https://github.com/chiefpansancolt/clash-of-clans-data" target="_blank" rel="noopener">clash-of-clans-data</a>（MIT 授權，© 2026 Christopher Pezza）。本站只負責整理成中文和方便查詢，數字和原始資料一致。遊戲剛改版時，資料可能要過幾天才會更新。`],
+    ["資料從哪裡來？", `數據來自開源專案 <a href="https://github.com/chiefpansancolt/clash-of-clans-data" target="_blank" rel="noopener">clash-of-clans-data</a>（MIT 授權，© 2026 Christopher Pezza）。本站只負責整理成中文和方便查詢，數字和原始資料一致。遊戲剛改版時，資料可能要過幾天才會更新。${DATA.overlay ? `資料來源還沒收錄的 19 本更新，暫時改用 ${COCPOST} 整理的數據（${CC}），資料來源跟上後會自動切回。` : ""}`],
     ["多久更新一次？", "每天自動檢查一次，資料來源一更新，本站隔天就會跟著更新。"],
     ["中文名稱為什麼跟遊戲裡不一樣？", "中文名稱是對照翻譯，大部分和遊戲一致，少數可能略有不同。新推出的兵種或建築，會先顯示英文名稱。"],
     ["「我的大本營」和「月卡折扣」怎麼用？", "在兵種或建築頁按「−」「+」調成你的大本營等級，表中升不到的等級會變淡；選擇月卡折扣後，所有費用和時間會自動打折。"],
@@ -646,6 +647,9 @@ function licensesView() {
       <section><h2>clash-of-clans-data</h2>
         <p>所有升級數據、屬性與圖示取自開源專案 <a href="https://github.com/chiefpansancolt/clash-of-clans-data" target="_blank" rel="noopener">clash-of-clans-data</a>，依 MIT 授權使用：</p>
         <pre class="license">${esc(DATA.license || "")}</pre></section>
+      ${DATA.overlay ? `<section><h2>cocpost.com（部落驛站繼承專案）</h2>
+        <p>${overlayCredit()}</p>
+        <p>原資料 Copyright © 2018–2026 部落驛站（原部落衝突指導）的作者與貢獻者；Wiki 內容的貢獻者可在 <a href="https://clashofclans.fandom.com/" target="_blank" rel="noopener">Clash of Clans Wiki</a> 各條目的編輯歷史查到。本站的修改：簡體翻成繁體中文、名稱改用官方繁體譯名、欄位整理成本站格式，並只採用 19 本更新相關的數值。</p></section>` : ""}
     </div>`;
 }
 
@@ -699,9 +703,15 @@ const logRecent = () => DATA.log && DATA.log.length && Date.now() - new Date(DAT
 // 回報問題：Google 表單
 const REPORT_URL = "https://forms.gle/DKepszRsQmkoXAE79";
 
+// 19 本補丁資料的來源（cocpost.com，CC BY-SA 4.0）：署名寫法照對方「來源與許可」頁的要求
+const CC = `<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-SA 4.0</a>`;
+const COCPOST = `<a href="https://cocpost.com/sources" target="_blank" rel="noopener">cocpost.com</a>`;
+const overlayCredit = () => DATA.overlay ? `19 本更新的數據整理自 ${COCPOST}（部落驛站繼承專案；資料源自部落驛站原作者及 Clash of Clans Wiki 貢獻者），經本站翻譯成繁體中文並轉換格式，依 ${CC} 授權使用；改編後的數據同樣以 ${CC} 釋出。` : "";
+
 function footer() {
   return `<footer><p><b>資料最後更新：${esc(DATA.updated || "")}</b></p>
     <p>資料來源：<a href="https://github.com/chiefpansancolt/clash-of-clans-data" target="_blank" rel="noopener">clash-of-clans-data</a>，© 2026 Christopher Pezza，依 MIT 授權使用（<a href="${BASE}licenses/">授權條文</a>）。中文名稱為對照翻譯，可能與遊戲內略有不同。</p>
+    ${DATA.overlay ? `<p>${overlayCredit()}</p>` : ""}
     <p><a href="${BASE}updates/">版本更新</a>　<a href="${BASE}faq/">常見問題</a>　<a href="${REPORT_URL}" target="_blank" rel="noopener">回報問題</a></p>
     <p>本網站為非官方粉絲內容，未經 Supercell 認可。This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy: <a href="https://www.supercell.com/fan-content-policy" target="_blank" rel="noopener">www.supercell.com/fan-content-policy</a>.</p></footer>`;
 }

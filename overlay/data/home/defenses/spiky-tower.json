@@ -1,0 +1,48 @@
+{
+  "id": "spiky-tower",
+  "name": "Spiky Tower",
+  "base": "home",
+  "category": "defense",
+  "size": "3x3",
+  "targetType": "both",
+  "triggerRange": 11,
+  "activationTime": 1,
+  "availablePerTownHall": [
+    {
+      "townHallLevel": 19,
+      "count": 2
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "hitpoints": 5959,
+      "buildCost": 500000,
+      "buildCostResource": "Dark Elixir",
+      "buildTime": {
+        "days": 15,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "xpGained": 1138,
+      "townHallRequired": 19,
+      "reflectDamagePercent": 6
+    },
+    {
+      "level": 2,
+      "hitpoints": 6363,
+      "buildCost": 510000,
+      "buildCostResource": "Dark Elixir",
+      "buildTime": {
+        "days": 15,
+        "hours": 12,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "xpGained": 1157,
+      "townHallRequired": 19,
+      "reflectDamagePercent": 9
+    }
+  ]
+}

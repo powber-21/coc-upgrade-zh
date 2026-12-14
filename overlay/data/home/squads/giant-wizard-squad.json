@@ -1,0 +1,54 @@
+{
+  "id": "giant-wizard-squad",
+  "name": "Giant Wizard Squad",
+  "base": "home",
+  "category": "squad",
+  "squadBarracksLevelRequired": 2,
+  "members": [
+    {
+      "name": "Giant",
+      "count": 3
+    },
+    {
+      "name": "Wizard",
+      "count": 5
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "housingSpace": 25,
+      "townHallRequired": 9
+    },
+    {
+      "level": 2,
+      "housingSpace": 25,
+      "squadAbility": "濺射抗性：每次範圍攻擊最多擊中隊內 5 個單位",
+      "researchCost": 25000000,
+      "researchCostResource": "Elixir",
+      "researchTime": {
+        "days": 12,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "laboratoryRequired": 17,
+      "townHallRequired": 19
+    },
+    {
+      "level": 3,
+      "housingSpace": 25,
+      "squadAbility": "濺射抗性：每次範圍攻擊最多擊中隊內 4 個單位",
+      "researchCost": 32500000,
+      "researchCostResource": "Elixir",
+      "researchTime": {
+        "days": 16,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "laboratoryRequired": 17,
+      "townHallRequired": 19
+    }
+  ]
+}

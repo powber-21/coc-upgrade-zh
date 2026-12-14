@@ -1,0 +1,50 @@
+{
+  "id": "balloon-squad",
+  "name": "Balloon Squad",
+  "base": "home",
+  "category": "squad",
+  "squadBarracksLevelRequired": 5,
+  "members": [
+    {
+      "name": "Balloon",
+      "count": 4
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "housingSpace": 16,
+      "townHallRequired": 12
+    },
+    {
+      "level": 2,
+      "housingSpace": 16,
+      "squadAbility": "陷阱感知：受到的陷阱傷害降低 15%",
+      "researchCost": 28500000,
+      "researchCostResource": "Elixir",
+      "researchTime": {
+        "days": 13,
+        "hours": 12,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "laboratoryRequired": 17,
+      "townHallRequired": 19
+    },
+    {
+      "level": 3,
+      "housingSpace": 16,
+      "squadAbility": "陷阱感知：受到的陷阱傷害降低 20%",
+      "researchCost": 32000000,
+      "researchCostResource": "Elixir",
+      "researchTime": {
+        "days": 15,
+        "hours": 12,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "laboratoryRequired": 17,
+      "townHallRequired": 19
+    }
+  ]
+}

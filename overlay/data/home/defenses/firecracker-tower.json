@@ -1,0 +1,73 @@
+{
+  "id": "firecracker-tower",
+  "name": "Firecracker Tower",
+  "base": "home",
+  "category": "defense",
+  "size": "3x3",
+  "targetType": "both",
+  "modes": {
+    "normal": {
+      "range": 10,
+      "attackSpeed": 1.792,
+      "damageType": "area"
+    }
+  },
+  "mergedFrom": [
+    {
+      "name": "Archer Tower"
+    },
+    {
+      "name": "Scattershot"
+    }
+  ],
+  "availablePerTownHall": [
+    {
+      "townHallLevel": 19,
+      "count": 2
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "hitpoints": 6500,
+      "buildCost": 31000000,
+      "buildCostResource": "Gold",
+      "buildTime": {
+        "days": 14,
+        "hours": 12,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "xpGained": 1119,
+      "townHallRequired": 19,
+      "stats": {
+        "normal": {
+          "dps": 300,
+          "rocketDamage": "365-483.84",
+          "sparkDamage": "190-365"
+        }
+      }
+    },
+    {
+      "level": 2,
+      "hitpoints": 6700,
+      "buildCost": 32000000,
+      "buildCostResource": "Gold",
+      "buildTime": {
+        "days": 15,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "xpGained": 1138,
+      "townHallRequired": 19,
+      "stats": {
+        "normal": {
+          "dps": 310,
+          "rocketDamage": "385-501.76",
+          "sparkDamage": "200-385"
+        }
+      }
+    }
+  ]
+}

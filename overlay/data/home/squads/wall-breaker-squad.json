@@ -1,0 +1,50 @@
+{
+  "id": "wall-breaker-squad",
+  "name": "Wall Breaker Squad",
+  "base": "home",
+  "category": "squad",
+  "squadBarracksLevelRequired": 3,
+  "members": [
+    {
+      "name": "Wall Breaker",
+      "count": 5
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "housingSpace": 8,
+      "townHallRequired": 10
+    },
+    {
+      "level": 2,
+      "housingSpace": 8,
+      "squadAbility": "隱密開場：部署後隱形 3 秒",
+      "researchCost": 23000000,
+      "researchCostResource": "Elixir",
+      "researchTime": {
+        "days": 10,
+        "hours": 12,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "laboratoryRequired": 17,
+      "townHallRequired": 19
+    },
+    {
+      "level": 3,
+      "housingSpace": 8,
+      "squadAbility": "隱密開場：部署後隱形 4 秒",
+      "researchCost": 30500000,
+      "researchCostResource": "Elixir",
+      "researchTime": {
+        "days": 14,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "laboratoryRequired": 17,
+      "townHallRequired": 19
+    }
+  ]
+}

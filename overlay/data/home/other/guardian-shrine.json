@@ -1,0 +1,26 @@
+{
+  "id": "guardian-shrine",
+  "name": "Guardian Shrine",
+  "base": "home",
+  "category": "building",
+  "size": "3x3",
+  "availablePerTownHall": [
+    {
+      "townHallLevel": 19,
+      "count": 1
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "buildCost": 0,
+      "buildTime": {
+        "days": 0,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "townHallRequired": 19
+    }
+  ]
+}

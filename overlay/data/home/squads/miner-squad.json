@@ -1,0 +1,50 @@
+{
+  "id": "miner-squad",
+  "name": "Miner Squad",
+  "base": "home",
+  "category": "squad",
+  "squadBarracksLevelRequired": 8,
+  "members": [
+    {
+      "name": "Miner",
+      "count": 10
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "housingSpace": 48,
+      "townHallRequired": 15
+    },
+    {
+      "level": 2,
+      "housingSpace": 48,
+      "squadAbility": "陷阱感知：受到的陷阱傷害降低 30%",
+      "researchCost": 21000000,
+      "researchCostResource": "Elixir",
+      "researchTime": {
+        "days": 10,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "laboratoryRequired": 17,
+      "townHallRequired": 19
+    },
+    {
+      "level": 3,
+      "housingSpace": 48,
+      "squadAbility": "陷阱感知：受到的陷阱傷害降低 40%",
+      "researchCost": 30500000,
+      "researchCostResource": "Elixir",
+      "researchTime": {
+        "days": 13,
+        "hours": 12,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "laboratoryRequired": 17,
+      "townHallRequired": 19
+    }
+  ]
+}

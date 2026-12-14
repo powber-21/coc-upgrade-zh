@@ -1,0 +1,71 @@
+{
+  "id": "heroic-spell",
+  "name": "Heroic Spell",
+  "base": "home",
+  "category": "spell",
+  "spellType": "regular",
+  "radius": 5,
+  "housingSpace": 2,
+  "spellFactoryLevelRequired": 10,
+  "levels": [
+    {
+      "level": 1,
+      "damageReduction": 34,
+      "troopSpeedIncrease": 5,
+      "heroSpeedIncrease": 2,
+      "spellDuration": 9.75,
+      "townHallRequired": 17
+    },
+    {
+      "level": 2,
+      "damageReduction": 36,
+      "troopSpeedIncrease": 6,
+      "heroSpeedIncrease": 3,
+      "spellDuration": 10.75,
+      "laboratoryRequired": 15,
+      "researchCost": 21000000,
+      "researchCostResource": "Elixir",
+      "researchTime": {
+        "days": 13,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "townHallRequired": 17
+    },
+    {
+      "level": 3,
+      "damageReduction": 38,
+      "troopSpeedIncrease": 7,
+      "heroSpeedIncrease": 3,
+      "spellDuration": 11.75,
+      "laboratoryRequired": 16,
+      "researchCost": 25500000,
+      "researchCostResource": "Elixir",
+      "researchTime": {
+        "days": 14,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "townHallRequired": 18
+    },
+    {
+      "level": 4,
+      "damageReduction": 40,
+      "troopSpeedIncrease": 8,
+      "heroSpeedIncrease": 4,
+      "spellDuration": 12.75,
+      "laboratoryRequired": 17,
+      "researchCost": 32000000,
+      "researchCostResource": "Elixir",
+      "researchTime": {
+        "days": 15,
+        "hours": 12,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "townHallRequired": 19
+    }
+  ]
+}

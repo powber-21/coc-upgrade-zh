@@ -1,0 +1,54 @@
+{
+  "id": "healer-squad",
+  "name": "Healer Squad",
+  "base": "home",
+  "category": "squad",
+  "squadBarracksLevelRequired": 9,
+  "members": [
+    {
+      "name": "Balloon",
+      "count": 1
+    },
+    {
+      "name": "Healer",
+      "count": 5
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "housingSpace": 70,
+      "townHallRequired": 16
+    },
+    {
+      "level": 2,
+      "housingSpace": 70,
+      "squadAbility": "護盾開場：部署後無敵 2 秒",
+      "researchCost": 29000000,
+      "researchCostResource": "Elixir",
+      "researchTime": {
+        "days": 13,
+        "hours": 18,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "laboratoryRequired": 17,
+      "townHallRequired": 19
+    },
+    {
+      "level": 3,
+      "housingSpace": 70,
+      "squadAbility": "護盾開場：部署後無敵 3 秒",
+      "researchCost": 32000000,
+      "researchCostResource": "Elixir",
+      "researchTime": {
+        "days": 15,
+        "hours": 18,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "laboratoryRequired": 17,
+      "townHallRequired": 19
+    }
+  ]
+}

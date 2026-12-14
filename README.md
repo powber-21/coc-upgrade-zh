@@ -17,6 +17,7 @@
 
 - `build.py` 把 [clash-of-clans-data](https://github.com/chiefpansancolt/clash-of-clans-data) 的 JSON 轉成單一網頁
 - `zh.json` 是所有中文翻譯（名稱、欄位、攻擊模式、數值文字）
+- `overlay/` 是資料來源還沒收錄的 19 本更新（整理自 [cocpost.com](https://cocpost.com)，CC BY-SA 4.0），資料來源跟上後自動停用，見 [overlay/README.md](overlay/README.md)
 - GitHub Actions（`.github/workflows/deploy.yml`）每天台灣時間 04:00 檢查資料，有更新就重新產生並發佈到 GitHub Pages
 
 ## 授權

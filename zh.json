@@ -308,7 +308,25 @@
     "Electric Hammer": "電磁戰錘",
     "Bomb Rush": "爆彈衝鋒",
     "Giga Tesla": "巨型特斯拉電磁塔",
-    "Electro Owl": "閃電梟"
+    "Electro Owl": "閃電梟",
+    "Squad Barracks": "小隊訓練營",
+    "Barch Squad": "野蠻弓箭手小隊",
+    "Giant Wizard Squad": "巨人法師小隊",
+    "Wall Breaker Squad": "炸彈人小隊",
+    "Minion Squad": "亡靈小隊",
+    "Balloon Squad": "氣球兵小隊",
+    "Golem Witch Squad": "女巫戈侖小隊",
+    "Hog Rider Squad": "野豬騎士小隊",
+    "Miner Squad": "掘地礦工小隊",
+    "Healer Squad": "天使小隊",
+    "P.E.K.K.A Titan Squad": "皮卡泰坦小隊",
+    "Dragon Squad": "飛龍小隊",
+    "Baby Dragon Squad": "飛龍寶寶小隊",
+    "Spiky Tower": "尖刺塔",
+    "Firecracker Tower": "煙火射手塔",
+    "Guardian Shrine": "守衛神殿",
+    "Heroic Spell": "英勇法術",
+    "Blizzard Axe": "暴雪戰斧"
   },
   "labels": {
     "hitpoints": "生命值",
@@ -515,7 +533,24 @@
     "recallCapacity": "可召回的部隊空間",
     "chargeLevel1": "蓄能等級1",
     "chargeLevel2": "蓄能等級2",
-    "chargeLevel3": "蓄能等級3"
+    "chargeLevel3": "蓄能等級3",
+    "squadAbility": "小隊技能",
+    "members": "小隊成員",
+    "squadBarracksLevelRequired": "需小隊訓練營",
+    "reflectDamagePercent": "反擊傷害（攻擊者最大生命%）",
+    "activationTime": "啟動時間(秒)",
+    "rocketDamage": "火箭每擊傷害",
+    "sparkDamage": "火花傷害",
+    "mergedFrom": "合併自",
+    "damageReduction": "傷害減免(%)",
+    "troopSpeedIncrease": "部隊移速提升",
+    "heroSpeedIncrease": "英雄移速提升",
+    "blizzardDuration": "暴雪持續時間",
+    "blizzardDps": "暴雪每秒傷害",
+    "blizzardRadius": "暴雪半徑",
+    "slowDown": "減速幅度",
+    "usesPerBattle": "每場使用次數",
+    "cooldown": "冷卻時間(秒)"
   },
   "modes": {
     "normal": "一般",
@@ -578,6 +613,7 @@
     "None": "無",
     "true": "是",
     "false": "否",
-    "Clan Capital": "部落首都"
+    "Clan Capital": "部落首都",
+    "Legendary": "傳奇"
   }
 }

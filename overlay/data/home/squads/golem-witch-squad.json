@@ -1,0 +1,54 @@
+{
+  "id": "golem-witch-squad",
+  "name": "Golem Witch Squad",
+  "base": "home",
+  "category": "squad",
+  "squadBarracksLevelRequired": 6,
+  "members": [
+    {
+      "name": "Golem",
+      "count": 1
+    },
+    {
+      "name": "Witch",
+      "count": 4
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "housingSpace": 55,
+      "townHallRequired": 13
+    },
+    {
+      "level": 2,
+      "housingSpace": 55,
+      "squadAbility": "濺射抗性：每次範圍攻擊最多擊中隊內 3 個單位",
+      "researchCost": 420000,
+      "researchCostResource": "Dark Elixir",
+      "researchTime": {
+        "days": 13,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "laboratoryRequired": 17,
+      "townHallRequired": 19
+    },
+    {
+      "level": 3,
+      "housingSpace": 55,
+      "squadAbility": "濺射抗性：每次範圍攻擊最多擊中隊內 2 個單位",
+      "researchCost": 500000,
+      "researchCostResource": "Dark Elixir",
+      "researchTime": {
+        "days": 16,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "laboratoryRequired": 17,
+      "townHallRequired": 19
+    }
+  ]
+}
