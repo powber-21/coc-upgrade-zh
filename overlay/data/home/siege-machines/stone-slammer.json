@@ -28,7 +28,7 @@
       "damageWhenDestroyedHitbox2": 200,
       "hitpoints": 5600,
       "laboratoryRequired": 0,
-      "townHallRequired": 13,
+      "townHallRequired": 12,
       "researchCost": 0,
       "researchCostResource": "Elixir",
       "researchTime": {
@@ -49,7 +49,7 @@
       "damageWhenDestroyedHitbox2": 300,
       "hitpoints": 5900,
       "laboratoryRequired": 10,
-      "townHallRequired": 13,
+      "townHallRequired": 12,
       "researchCost": 2500000,
       "researchCostResource": "Elixir",
       "researchTime": {
@@ -70,7 +70,7 @@
       "damageWhenDestroyedHitbox2": 400,
       "hitpoints": 6200,
       "laboratoryRequired": 10,
-      "townHallRequired": 13,
+      "townHallRequired": 12,
       "researchCost": 3500000,
       "researchCostResource": "Elixir",
       "researchTime": {

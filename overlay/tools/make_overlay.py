@@ -360,6 +360,30 @@ def main():
         d = files[rel]
         if update_item(slug, d, sub, log):
             d.setdefault("_touched", True)
+    # 經過確認、要改用 cocpost 數值的差異（預設只套用 16～18 本的費用和時間）
+    # - 攻城烈焰車每秒傷害：玩家在遊戲內確認 4 級是 168（2026-12-14），跟 cocpost 相同
+    VERIFIED = {"0245-Flame-Flinger": ("damagePerSecond",)}
+    # - 攻城機器解鎖等級的所需大本營：資料來源自己的工坊數據（第 n 級解鎖哪台、要幾本）跟 cocpost 一致，
+    #   攻城機器檔卻多寫了 1 本；只改等於工坊解鎖大本營的那幾級
+    ws = json.load(open(os.path.join(DATA, "home/army-buildings/workshop.json"), encoding="utf8"))
+    unlock_th = {l.get("unlockedSiegeMachine"): l["townHallRequired"] for l in ws["levels"] if l.get("unlockedSiegeMachine")}
+    for slug, e in log.items():
+        if slug.startswith("_"):
+            continue
+        key = cd.MANUAL.get(slug) or idx.get(("home", cd.norm(slug[5:].replace("%27", ""))))
+        rel, sub = key
+        unit = files[rel][sub] if sub else files[rel]
+        for lvno, p, old, new in list(e["notApplied"]):
+            ok = p in VERIFIED.get(slug, ())
+            ok = ok or (p == "townHallRequired" and rel.startswith("home/siege-machines/")
+                        and new == unlock_th.get(unit["name"]) and new < old)
+            if not ok:
+                continue
+            lv = next(l for l in unit["levels"] if l["level"] == lvno and not l.get("supercharge"))
+            put(lv, p, new)
+            e["notApplied"].remove([lvno, p, old, new])
+            e["changed"].append([lvno, p, old, new])
+            files[rel]["_touched"] = True
     # 大本營 19 級：建築／陷阱數用 cocpost 18→19 的差額疊加（兩站的計算慣例不同），資源儲量直接取表
     th = files["home/town-hall/town-hall.json"]
     l18, l19 = th["levels"][-2], th["levels"][-1]

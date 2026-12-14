@@ -27,7 +27,7 @@
       "damagePerHit": 731,
       "hitpoints": 4800,
       "laboratoryRequired": 0,
-      "townHallRequired": 16,
+      "townHallRequired": 15,
       "researchCost": 0,
       "researchCostResource": "Elixir",
       "researchTime": {
@@ -46,7 +46,7 @@
       "damagePerHit": 799,
       "hitpoints": 5100,
       "laboratoryRequired": 13,
-      "townHallRequired": 16,
+      "townHallRequired": 15,
       "researchCost": 6000000,
       "researchCostResource": "Elixir",
       "researchTime": {
@@ -65,7 +65,7 @@
       "damagePerHit": 867,
       "hitpoints": 5400,
       "laboratoryRequired": 13,
-      "townHallRequired": 16,
+      "townHallRequired": 15,
       "researchCost": 8500000,
       "researchCostResource": "Elixir",
       "researchTime": {
@@ -84,7 +84,7 @@
       "damagePerHit": 935,
       "hitpoints": 5800,
       "laboratoryRequired": 13,
-      "townHallRequired": 16,
+      "townHallRequired": 15,
       "researchCost": 10000000,
       "researchCostResource": "Elixir",
       "researchTime": {

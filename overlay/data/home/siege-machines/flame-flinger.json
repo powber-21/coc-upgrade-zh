@@ -25,13 +25,13 @@
   "levels": [
     {
       "level": 1,
-      "damagePerSecond": 124,
+      "damagePerSecond": 126,
       "damagePerHit": 225,
       "flameMaxDps": 80,
       "lifetime": 100,
       "hitpoints": 1700,
       "laboratoryRequired": 0,
-      "townHallRequired": 15,
+      "townHallRequired": 14,
       "researchCost": 0,
       "researchCostResource": "Elixir",
       "researchTime": {
@@ -46,13 +46,13 @@
     },
     {
       "level": 2,
-      "damagePerSecond": 137,
+      "damagePerSecond": 140,
       "damagePerHit": 250,
       "flameMaxDps": 95,
       "lifetime": 105.88,
       "hitpoints": 1800,
       "laboratoryRequired": 10,
-      "townHallRequired": 15,
+      "townHallRequired": 14,
       "researchCost": 5500000,
       "researchCostResource": "Elixir",
       "researchTime": {
@@ -67,13 +67,13 @@
     },
     {
       "level": 3,
-      "damagePerSecond": 151,
+      "damagePerSecond": 154,
       "damagePerHit": 275,
       "flameMaxDps": 105,
       "lifetime": 111.76,
       "hitpoints": 1900,
       "laboratoryRequired": 10,
-      "townHallRequired": 15,
+      "townHallRequired": 14,
       "researchCost": 8000000,
       "researchCostResource": "Elixir",
       "researchTime": {
@@ -88,13 +88,13 @@
     },
     {
       "level": 4,
-      "damagePerSecond": 165,
+      "damagePerSecond": 168,
       "damagePerHit": 300,
       "flameMaxDps": 120,
       "lifetime": 117.64,
       "hitpoints": 2000,
       "laboratoryRequired": 11,
-      "townHallRequired": 15,
+      "townHallRequired": 14,
       "researchCost": 10000000,
       "researchCostResource": "Elixir",
       "researchTime": {
@@ -109,7 +109,7 @@
     },
     {
       "level": 5,
-      "damagePerSecond": 179,
+      "damagePerSecond": 183,
       "damagePerHit": 325,
       "flameMaxDps": 130,
       "lifetime": 123.52,

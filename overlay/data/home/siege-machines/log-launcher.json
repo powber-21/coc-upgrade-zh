@@ -30,7 +30,7 @@
       "lifetime": 25.64,
       "hitpoints": 4000,
       "laboratoryRequired": 0,
-      "townHallRequired": 14,
+      "townHallRequired": 13,
       "researchCost": 0,
       "researchCostResource": "Elixir",
       "researchTime": {
@@ -52,7 +52,7 @@
       "lifetime": 28.2,
       "hitpoints": 4400,
       "laboratoryRequired": 10,
-      "townHallRequired": 14,
+      "townHallRequired": 13,
       "researchCost": 3200000,
       "researchCostResource": "Elixir",
       "researchTime": {
@@ -74,7 +74,7 @@
       "lifetime": 30.76,
       "hitpoints": 4800,
       "laboratoryRequired": 10,
-      "townHallRequired": 14,
+      "townHallRequired": 13,
       "researchCost": 4500000,
       "researchCostResource": "Elixir",
       "researchTime": {
@@ -96,7 +96,7 @@
       "lifetime": 33.33,
       "hitpoints": 5200,
       "laboratoryRequired": 11,
-      "townHallRequired": 14,
+      "townHallRequired": 13,
       "researchCost": 7500000,
       "researchCostResource": "Elixir",
       "researchTime": {
